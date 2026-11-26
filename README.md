@@ -14,6 +14,8 @@ modules/nixos/                 system modules, one concern per file
   hyprland.nix                 hyprland, regreet login, polkit, portals, fonts
   browsers.nix                 Chrome policy (hides the autoscroll flag warning)
 home/sun/default.nix           user apps + links dotfiles into ~/.config
+pkgs/                          local packages (eigenwallet)
+NOTES.md                       known issues + what was tried
 dotfiles/                      plain config files, edited directly
   hypr/                        hyprland.lua (+ screenshot.sh)
   caelestia/                   desktop shell settings (shell.json; Nexus writes here too)
