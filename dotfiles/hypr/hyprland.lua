@@ -3,13 +3,15 @@
 -- Edits apply live on save; no nixos-rebuild needed (this file is symlinked from ~/nixos-cfg/dotfiles).
 
 ---- MONITORS ----
--- Run `hyprctl monitors` to see names/modes. Use mode = "highrr" to force the highest refresh rate.
-hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+-- Run `hyprctl monitors all` to see names/modes. "highrr" = highest refresh rate
+-- at the highest resolution ("preferred" picked 60 Hz on the 144 Hz panel).
+hl.monitor({ output = "", mode = "highrr", position = "auto", scale = "auto" })
 
 ---- PROGRAMS ----
-local terminal    = "kitty"
-local fileManager = "thunar"
-local menu        = "fuzzel"
+local terminal    = "kitty"   -- TODO: ghostty once installed
+local fileManager = "thunar"  -- TODO: nautilus once installed
+local menu        = "pkill -x fuzzel || fuzzel" -- toggle: tap again to close
+local taskManager = "missioncenter"
 
 ---- AUTOSTART ----
 hl.on("hyprland.start", function()
