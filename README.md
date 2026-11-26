@@ -15,11 +15,10 @@ modules/nixos/                 system modules, one concern per file
   browsers.nix                 Chrome policy (hides the autoscroll flag warning)
 home/sun/default.nix           user apps + links dotfiles into ~/.config
 dotfiles/                      plain config files, edited directly
-  hypr/                        hyprland.lua, hyprlock.conf, hypridle.conf
-  waybar/                      menu bar: config.jsonc, style.css
-  ghostty/ fuzzel/ mako/       terminal, launcher, notifications
-  nwg-dock/                    dock style (auto-hides; push the mouse to the bottom edge)
-  wallpapers/                  silk.jpg (+ the script that generated it)
+  hypr/                        hyprland.lua (+ screenshot.sh)
+  noctalia/                    desktop shell: bar, launcher, notifications, lock, wallpaper
+  ghostty/                     terminal
+  wallpapers/
   xkb/                         custom keyboard option (caps lock fix)
 ```
 
@@ -86,9 +85,9 @@ Broke something? Pick an older generation in the boot menu, or
 
 ## Tools
 
-- Task manager: `mission-center` (GUI, click CPU/RAM in waybar), `btop` (terminal)
-- Bluetooth: `overskride` (GUI, click BT icon in waybar), `bluetui` (terminal)
-- Audio: `pwvucontrol` (click volume in waybar; scroll on it to change volume)
+- Wi-Fi, Bluetooth, audio, media, power: Noctalia's bar and control center
+- Task manager: `mission-center` (GUI), `btop` (terminal)
+- Fallbacks if the shell breaks: `bluetui` (bluetooth), `nmtui` (wifi), `btop`
 - Terminal: Ctrl+C copies if text is selected (otherwise interrupts), Ctrl+V pastes
 - Browsers: middle-click autoscroll in Chrome and Firefox (middle-click paste is off)
 
@@ -99,3 +98,17 @@ Caps comes up, it's still uppercase. libxkbcommon ≥ 1.11 added `unlockOnPress`
 `custom:caps_unlock_on_press` option in `dotfiles/xkb/` turns it on, and `hyprland.lua`
 enables it. Only works in the Hyprland session (not the TTY/login screen).
 Check it loaded: `hyprctl devices` should list the option, and typing fast should give "Hello".
+
+## Noctalia (the desktop shell)
+
+Noctalia draws the bar (right side), launcher, notifications, clipboard history,
+control center, lock screen and wallpaper. Two config files, same format:
+
+- `dotfiles/noctalia/config.toml` → `~/.config/noctalia/`: **yours**, in git, edits apply live.
+- `~/.local/state/noctalia/settings.toml`: written by Noctalia's Settings window and
+  **overrides** config.toml. Use the GUI to experiment, then copy what you want to keep
+  into config.toml (`noctalia msg config-get <path>` / `noctalia config export`)
+  and delete it from settings.toml.
+
+Local plugins (Luau) go in `~/.local/share/noctalia/plugins/<name>/`.
+Docs: https://docs.noctalia.dev/noctalia/

@@ -43,7 +43,9 @@
   environment.systemPackages = [ pkgs.hyprpolkitagent ];
   environment.pathsToLink = [ "/libexec" ];
 
-  security.pam.services.hyprlock = { }; # hyprlock needs a PAM entry to unlock
+  # Battery/power-profile info for Noctalia's panels (it logs warnings without them).
+  services.upower.enable = true;
+  services.power-profiles-daemon.enable = true;
 
   hardware.graphics = {
     enable = true;

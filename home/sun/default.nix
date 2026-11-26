@@ -13,12 +13,9 @@ in
 
   xdg.configFile = {
     "hypr".source = link "hypr";
-    "waybar".source = link "waybar";
     "xkb".source = link "xkb"; # custom keyboard options (caps lock fix)
     "ghostty".source = link "ghostty";
-    "fuzzel".source = link "fuzzel";
-    "mako".source = link "mako";
-    "nwg-dock-hyprland".source = link "nwg-dock";
+    "noctalia".source = link "noctalia";
   };
 
   home.packages = with pkgs; [
@@ -51,35 +48,27 @@ in
 
     # desktop plumbing (Hyprland doesn't ship these)
     ghostty # terminal
-    fuzzel # app launcher
-    waybar # bar
-    mako # notifications
+    # shell: bar, launcher, notifications, clipboard history, lock screen, idle,
+    # wallpaper, and the wifi/bluetooth/audio panels. Config: dotfiles/noctalia.
+    inputs.noctalia.packages.${pkgs.system}.default
     libnotify # notify-send
-    hyprlock # lock screen
-    hypridle # idle -> lock/screen off
     wl-clipboard
-    cliphist # clipboard history
     grim # screenshots
     slurp # region selection
     hyprpicker # freezes the screen during region screenshots
     brightnessctl
     playerctl
-    pwvucontrol # audio mixer
-    networkmanagerapplet # wifi tray icon
     nautilus # file manager
     ffmpegthumbnailer # video thumbnails in nautilus
     loupe # image viewer
     file-roller # archives (nautilus "Extract here")
-    swaybg # wallpaper
-    unstable.nwg-dock-hyprland # dock (stable 0.4.8 predates Hyprland 0.55's Lua config)
     nwg-look # GTK theme picker
     adwaita-icon-theme # fallback icons
 
     # system tools
     mission-center # task manager (GUI)
     btop # task manager (terminal)
-    overskride # bluetooth (GUI)
-    bluetui # bluetooth (terminal)
+    bluetui # bluetooth (terminal; fallback for fiddly controller pairing)
     fastfetch
   ];
 

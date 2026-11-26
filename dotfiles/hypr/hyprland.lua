@@ -1,4 +1,5 @@
--- Hyprland 0.55+ config (Lua). macOS-ish look: frosted bar/dock/launcher, soft shadows.
+-- Hyprland 0.55+ config (Lua). The desktop shell (bar, launcher, notifications,
+-- lock screen, wallpaper) is Noctalia: see ~/nixos-cfg/dotfiles/noctalia.
 -- Wiki: https://wiki.hypr.land/Configuring/Start/
 -- Edits apply live on save; no nixos-rebuild needed (this file is symlinked from ~/nixos-cfg/dotfiles).
 
@@ -15,21 +16,14 @@ hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" 
 ---- PROGRAMS ----
 local terminal    = "ghostty"
 local fileManager = "nautilus --new-window"
-local menu        = "pkill -x fuzzel || fuzzel" -- toggle: tap again to close
+local menu        = "noctalia msg panel-toggle launcher"
 local taskManager = "missioncenter"
 
 ---- AUTOSTART ----
 hl.on("hyprland.start", function()
     hl.exec_cmd("/run/current-system/sw/libexec/hyprpolkitagent")
-    hl.exec_cmd("swaybg -m fill -i ~/nixos-cfg/dotfiles/wallpapers/silk.jpg")
-    hl.exec_cmd("waybar")
-    hl.exec_cmd("nwg-dock-hyprland -d -i 44 --mb 8 -c 'pkill -x fuzzel || fuzzel'")
-    hl.exec_cmd("mako")
-    hl.exec_cmd("hypridle")
+    hl.exec_cmd("noctalia")
     hl.exec_cmd("spotify") -- lands on the scratchpad (SUPER+S), see window rules
-    hl.exec_cmd("nm-applet --indicator")
-    hl.exec_cmd("wl-paste --type text --watch cliphist store")
-    hl.exec_cmd("wl-paste --type image --watch cliphist store")
 end)
 
 ---- ENVIRONMENT ----
@@ -87,10 +81,8 @@ hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "easeOut
 -- Screenshot overlays appear/disappear instantly (a fade would end up in the capture).
 hl.layer_rule({ match = { namespace = "^(selection|hyprpicker)$" }, no_anim = true })
 
--- Frosted glass behind the bar, launcher, notifications and dock.
-for _, ns in ipairs({ "waybar", "launcher", "notifications", "nwg-dock" }) do
-    hl.layer_rule({ match = { namespace = "^(" .. ns .. ")$" }, blur = true, ignore_alpha = 0.2 })
-end
+-- Blur behind Noctalia's translucent surfaces (bar, panels, notifications, OSD).
+hl.layer_rule({ match = { namespace = "^noctalia-(bar|dock|panel|notification|launcher|osd).*$" }, blur = true, ignore_alpha = 0.2 })
 
 ---- INPUT ----
 hl.config({
@@ -120,11 +112,11 @@ hl.bind(mod .. " + F",         hl.dsp.window.fullscreen({ mode = "maximized", ac
 hl.bind(mod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 hl.bind(mod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mod .. " + J", hl.dsp.layout("togglesplit"))
-hl.bind(mod .. " + L", hl.dsp.exec_cmd("loginctl lock-session"))
+hl.bind(mod .. " + L", hl.dsp.exec_cmd("noctalia msg session lock"))
 hl.bind(mod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 
 -- Clipboard history
-hl.bind(mod .. " + V", hl.dsp.exec_cmd("cliphist list | fuzzel --dmenu --prompt '󰅌  ' | cliphist decode | wl-copy"))
+hl.bind(mod .. " + V", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))
 
 -- Alt+Tab: next window, raised to the top (so floating windows come forward too)
 hl.bind("ALT + Tab", function()
@@ -191,6 +183,6 @@ hl.window_rule({
 -- Small utility windows float
 hl.window_rule({
     name  = "float-utilities",
-    match = { class = "^(com.saivert.pwvucontrol|io.github.kaii_lb.Overskride|nm-connection-editor|org.gnome.Loupe|org.gnome.FileRoller)$" },
+    match = { class = "^(org.gnome.Loupe|org.gnome.FileRoller)$" },
     float = true,
 })
