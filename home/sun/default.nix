@@ -54,6 +54,7 @@ in
     fuzzel # app launcher
     waybar # bar
     mako # notifications
+    libnotify # notify-send
     hyprlock # lock screen
     hypridle # idle -> lock/screen off
     wl-clipboard
