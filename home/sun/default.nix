@@ -15,7 +15,9 @@ in
     "hypr".source = link "hypr";
     "xkb".source = link "xkb"; # custom keyboard options (caps lock fix)
     "ghostty".source = link "ghostty";
-    "noctalia".source = link "noctalia";
+    # shell.json / cli.json. Caelestia's settings app (Nexus) writes here too,
+    # so GUI changes show up as git diffs.
+    "caelestia".source = link "caelestia";
   };
 
   home.packages = with pkgs; [
@@ -48,9 +50,14 @@ in
 
     # desktop plumbing (Hyprland doesn't ship these)
     ghostty # terminal
-    # shell: bar, launcher, notifications, clipboard history, lock screen, idle,
-    # wallpaper, and the wifi/bluetooth/audio panels. Config: dotfiles/noctalia.
-    inputs.noctalia.packages.${pkgs.system}.default
+    # shell: bar, launcher, notifications, lock screen, idle, wallpaper, and the
+    # wifi/bluetooth/audio panels. Config: dotfiles/caelestia.
+    inputs.caelestia.packages.${pkgs.system}.with-cli
+    inputs.caelestia.inputs.caelestia-cli.packages.${pkgs.system}.default # `caelestia` command
+    fuzzel # picker used by `caelestia clipboard` (Caelestia themes it)
+    cliphist # clipboard history
+    papirus-icon-theme # Caelestia's icon theme; it tints the folders to the wallpaper
+    networkmanagerapplet # provides network icons Caelestia's bar uses
     libnotify # notify-send
     wl-clipboard
     grim # screenshots
@@ -102,8 +109,9 @@ in
     nrs = "sudo nixos-rebuild switch --flake ${repo}#nixos-desktop";
   };
 
-  # Look: libadwaita-style GTK3 theme (GTK4 apps use stock libadwaita), macOS-ish
-  # icons and cursor, Inter as the UI font.
+  # Look: libadwaita-style GTK3 theme, Papirus icons, Bibata cursor, Inter font.
+  # Caelestia recolours GTK on top of this (~/.config/gtk-*/gtk.css) from the
+  # wallpaper, and sets gtk-theme / icon-theme / color-scheme in dconf itself.
   gtk = {
     enable = true;
     theme = {
@@ -111,8 +119,8 @@ in
       name = "adw-gtk3-dark";
     };
     iconTheme = {
-      package = pkgs.whitesur-icon-theme;
-      name = "WhiteSur-dark";
+      package = pkgs.papirus-icon-theme;
+      name = "Papirus-Dark";
     };
     font = {
       package = pkgs.inter;
@@ -128,11 +136,9 @@ in
     gtk.enable = true;
   };
 
-  # GTK4/libadwaita apps read these through the settings portal.
+  # GTK4/libadwaita apps read these through the settings portal. gtk-theme,
+  # icon-theme and color-scheme are left to Caelestia (it rewrites them).
   dconf.settings."org/gnome/desktop/interface" = {
-    color-scheme = "prefer-dark";
-    gtk-theme = "adw-gtk3-dark";
-    icon-theme = "WhiteSur-dark";
     cursor-theme = "Bibata-Modern-Classic";
     cursor-size = 24;
     font-name = "Inter 11";

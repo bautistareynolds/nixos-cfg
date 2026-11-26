@@ -13,11 +13,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Desktop shell: bar, launcher, notifications, lock screen, wallpaper.
-    noctalia = {
-      url = "github:noctalia-dev/noctalia";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
+    # Desktop shell (bar, launcher, notifications, lock screen, wallpaper,
+    # wallpaper-based theming). Not following our nixpkgs on purpose: it pins
+    # its own quickshell build, and that combination is what upstream tests.
+    caelestia.url = "github:caelestia-dots/shell";
 
     claude-desktop = {
       url = "github:poeck/claude-desktop-nix-flake";

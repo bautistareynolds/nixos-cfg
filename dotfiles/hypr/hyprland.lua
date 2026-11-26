@@ -1,5 +1,5 @@
 -- Hyprland 0.55+ config (Lua). The desktop shell (bar, launcher, notifications,
--- lock screen, wallpaper) is Noctalia: see ~/nixos-cfg/dotfiles/noctalia.
+-- lock screen, wallpaper, theming) is Caelestia: see ~/nixos-cfg/dotfiles/caelestia.
 -- Wiki: https://wiki.hypr.land/Configuring/Start/
 -- Edits apply live on save; no nixos-rebuild needed (this file is symlinked from ~/nixos-cfg/dotfiles).
 
@@ -16,13 +16,15 @@ hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" 
 ---- PROGRAMS ----
 local terminal    = "ghostty"
 local fileManager = "nautilus --new-window"
-local menu        = "noctalia msg panel-toggle launcher"
+local menu        = "caelestia shell drawers toggle launcher"
 local taskManager = "missioncenter"
 
 ---- AUTOSTART ----
 hl.on("hyprland.start", function()
     hl.exec_cmd("/run/current-system/sw/libexec/hyprpolkitagent")
-    hl.exec_cmd("noctalia")
+    hl.exec_cmd("caelestia-shell")
+    hl.exec_cmd("wl-paste --type text --watch cliphist store") -- clipboard history (SUPER+V)
+    hl.exec_cmd("wl-paste --type image --watch cliphist store")
     hl.exec_cmd("spotify") -- lands on the scratchpad (SUPER+S), see window rules
 end)
 
@@ -38,6 +40,7 @@ hl.config({
         gaps_out    = 12,
         border_size = 1,
         col = {
+            -- overridden below with Caelestia's wallpaper colours when available
             active_border   = "rgba(ffffff40)",
             inactive_border = "rgba(ffffff14)",
         },
@@ -81,8 +84,19 @@ hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "easeOut
 -- Screenshot overlays appear/disappear instantly (a fade would end up in the capture).
 hl.layer_rule({ match = { namespace = "^(selection|hyprpicker)$" }, no_anim = true })
 
--- Blur behind Noctalia's translucent surfaces (bar, panels, notifications, OSD).
-hl.layer_rule({ match = { namespace = "^noctalia-(bar|dock|panel|notification|launcher|osd).*$" }, blur = true, ignore_alpha = 0.2 })
+-- Window borders follow the wallpaper: Caelestia writes its palette to
+-- hypr/scheme/current.lua (gitignored) whenever the wallpaper/scheme changes.
+local ok, scheme = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/scheme/current.lua")
+if ok and type(scheme) == "table" and scheme.primary then
+    hl.config({
+        general = {
+            col = {
+                active_border   = "rgba(" .. scheme.primary .. "cc)",
+                inactive_border = "rgba(" .. scheme.outlineVariant .. "66)",
+            },
+        },
+    })
+end
 
 ---- INPUT ----
 hl.config({
@@ -112,11 +126,11 @@ hl.bind(mod .. " + F",         hl.dsp.window.fullscreen({ mode = "maximized", ac
 hl.bind(mod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 hl.bind(mod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mod .. " + J", hl.dsp.layout("togglesplit"))
-hl.bind(mod .. " + L", hl.dsp.exec_cmd("noctalia msg session lock"))
+hl.bind(mod .. " + L", hl.dsp.exec_cmd("caelestia shell lock lock"))
 hl.bind(mod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 
 -- Clipboard history
-hl.bind(mod .. " + V", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))
+hl.bind(mod .. " + V", hl.dsp.exec_cmd("caelestia clipboard"))
 
 -- Alt+Tab: next window, raised to the top (so floating windows come forward too)
 hl.bind("ALT + Tab", function()

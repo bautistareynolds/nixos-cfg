@@ -16,7 +16,7 @@ modules/nixos/                 system modules, one concern per file
 home/sun/default.nix           user apps + links dotfiles into ~/.config
 dotfiles/                      plain config files, edited directly
   hypr/                        hyprland.lua (+ screenshot.sh)
-  noctalia/                    desktop shell: bar, launcher, notifications, lock, wallpaper
+  caelestia/                   desktop shell settings (shell.json; Nexus writes here too)
   ghostty/                     terminal
   wallpapers/
   xkb/                         custom keyboard option (caps lock fix)
@@ -77,6 +77,7 @@ Broke something? Pick an older generation in the boot menu, or
 | SUPER+T | float |
 | ALT+Tab | next window |
 | SUPER+L | lock |
+| SUPER+S / SUPER+SHIFT+S | show/hide scratchpad (Spotify lives there) / move window to it |
 | SUPER+V | clipboard history |
 | Print / SHIFT+Print | region (screen freezes; Print again cancels) → clipboard / full screen → ~/Pictures/Screenshots |
 | SUPER+1..0 (+SHIFT) | go to / move window to workspace |
@@ -85,7 +86,7 @@ Broke something? Pick an older generation in the boot menu, or
 
 ## Tools
 
-- Wi-Fi, Bluetooth, audio, media, power: Noctalia's bar and control center
+- Wi-Fi, Bluetooth, audio, media, power: Caelestia's bar and its settings app (Nexus)
 - Task manager: `mission-center` (GUI), `btop` (terminal)
 - Fallbacks if the shell breaks: `bluetui` (bluetooth), `nmtui` (wifi), `btop`
 - Terminal: Ctrl+C copies if text is selected (otherwise interrupts), Ctrl+V pastes
@@ -99,16 +100,20 @@ Caps comes up, it's still uppercase. libxkbcommon ≥ 1.11 added `unlockOnPress`
 enables it. Only works in the Hyprland session (not the TTY/login screen).
 Check it loaded: `hyprctl devices` should list the option, and typing fast should give "Hello".
 
-## Noctalia (the desktop shell)
+## Caelestia (the desktop shell)
 
-Noctalia draws the bar (right side), launcher, notifications, clipboard history,
-control center, lock screen and wallpaper. Two config files, same format:
+[Caelestia](https://github.com/caelestia-dots/shell) draws the bar (left), launcher,
+notifications, dashboard, lock screen, idle lock/screen-off and wallpaper. It also
+generates a colour scheme from the wallpaper and applies it to other apps.
 
-- `dotfiles/noctalia/config.toml` → `~/.config/noctalia/`: **yours**, in git, edits apply live.
-- `~/.local/state/noctalia/settings.toml`: written by Noctalia's Settings window and
-  **overrides** config.toml. Use the GUI to experiment, then copy what you want to keep
-  into config.toml (`noctalia msg config-get <path>` / `noctalia config export`)
-  and delete it from settings.toml.
-
-Local plugins (Luau) go in `~/.local/share/noctalia/plugins/<name>/`.
-Docs: https://docs.noctalia.dev/noctalia/
+- **Settings:** `dotfiles/caelestia/shell.json` → `~/.config/caelestia/`, in git, applies
+  live. The Nexus settings app writes the same file, so GUI changes show up in `git diff`.
+  Optional `cli.json` next to it controls the theming (e.g. `{"theme": {"enableHtop": false}}`).
+- **Wallpaper:** `caelestia wallpaper -f <image>` (or the launcher). Run it once after a
+  fresh install; the choice is stored in `~/.local/state/caelestia`, not in git.
+- **What it writes outside the repo**, regenerated on every wallpaper change, safe to delete:
+  `~/.config/gtk-{3,4}.0/gtk.css`, `qtengine/`, `fuzzel/`, `btop/`, `htop/`, `nvtop/`,
+  `cava/`, `zed/themes/`, and dconf gtk-theme / icon-theme / color-scheme.
+- **Inside the repo** it writes only `dotfiles/hypr/scheme/current.lua` (gitignored);
+  `hyprland.lua` reads it for the window border colours.
+- Clipboard history (SUPER+V) is `caelestia clipboard` = cliphist + fuzzel.

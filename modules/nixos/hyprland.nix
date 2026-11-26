@@ -16,8 +16,8 @@
       name = "adw-gtk3-dark";
     };
     iconTheme = {
-      package = pkgs.whitesur-icon-theme;
-      name = "WhiteSur-dark";
+      package = pkgs.papirus-icon-theme;
+      name = "Papirus-Dark";
     };
     cursorTheme = {
       package = pkgs.bibata-cursors;
@@ -30,7 +30,7 @@
     };
     settings = {
       background = {
-        path = ../../dotfiles/wallpapers/silk.jpg;
+        path = ../../dotfiles/wallpapers/wallhaven-qrgl87_2560x1440.png;
         fit = "Cover";
       };
       GTK.application_prefer_dark_theme = true;
@@ -43,7 +43,7 @@
   environment.systemPackages = [ pkgs.hyprpolkitagent ];
   environment.pathsToLink = [ "/libexec" ];
 
-  # Battery/power-profile info for Noctalia's panels (it logs warnings without them).
+  # Battery/power-profile info for Caelestia's panels (it logs warnings without them).
   services.upower.enable = true;
   services.power-profiles-daemon.enable = true;
 
