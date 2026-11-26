@@ -18,3 +18,8 @@ copy-on-select = false
 # passes through as SIGINT ("performable:" = only fires if the action can run).
 keybind = performable:ctrl+c=copy_to_clipboard
 keybind = ctrl+v=paste_from_clipboard
+
+# Stay running in the background (started window-less at login from
+# hyprland.lua) so new terminals open instantly instead of cold-starting GTK.
+gtk-single-instance = true
+quit-after-last-window-closed = false

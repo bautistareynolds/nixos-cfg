@@ -23,6 +23,7 @@ local taskManager = "missioncenter"
 hl.on("hyprland.start", function()
     hl.exec_cmd("/run/current-system/sw/libexec/hyprpolkitagent")
     hl.exec_cmd("caelestia-shell")
+    hl.exec_cmd("ghostty --initial-window=false") -- background instance: terminals open instantly
     hl.exec_cmd("wl-paste --type text --watch cliphist store") -- clipboard history (SUPER+V)
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
     hl.exec_cmd("spotify") -- lands on the scratchpad (SUPER+S), see window rules
