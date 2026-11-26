@@ -100,6 +100,13 @@ in
     };
   };
 
+  # GitHub CLI. `gh auth login` once; it also acts as git's credential helper,
+  # so cloning/pushing private repos over HTTPS just works.
+  programs.gh = {
+    enable = true;
+    settings.git_protocol = "https";
+  };
+
   # Home Manager manages ~/.bashrc so aliases apply.
   programs.bash.enable = true;
   home.shellAliases = {
