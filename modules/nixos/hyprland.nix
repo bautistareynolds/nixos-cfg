@@ -1,11 +1,27 @@
 # Hyprland session + the system-level pieces a bare compositor needs
 # (login screen, portals, polkit, fonts, graphics).
-{ pkgs, ... }:
+{ config, lib, pkgs, ... }:
 {
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
   };
+
+  # Boot straight into Hyprland as sun, no login prompt. The login screen
+  # below only appears after logging out.
+  services.greetd.settings.initial_session = {
+    user = "sun";
+    command = "${config.programs.hyprland.package}/bin/start-hyprland";
+  };
+
+  # Only offer the plain Hyprland session at the login screen. The package also
+  # ships a "Hyprland (uwsm-managed)" entry, which fails since uwsm isn't set up.
+  services.displayManager.sessionPackages = lib.mkForce [
+    (pkgs.runCommand "hyprland-session" { passthru.providedSessions = [ "hyprland" ]; } ''
+      mkdir -p $out/share/wayland-sessions
+      cp ${config.programs.hyprland.package}/share/wayland-sessions/hyprland.desktop $out/share/wayland-sessions/
+    '')
+  ];
 
   # Graphical login screen (greetd + ReGreet), themed to match the desktop.
   # The wallpaper is copied into the nix store: the greeter user can't read ~/.
