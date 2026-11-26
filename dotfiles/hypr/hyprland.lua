@@ -26,6 +26,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("nwg-dock-hyprland -d -i 44 --mb 8 -c 'pkill -x fuzzel || fuzzel'")
     hl.exec_cmd("mako")
     hl.exec_cmd("hypridle")
+    hl.exec_cmd("spotify") -- lands on the scratchpad (SUPER+S), see window rules
     hl.exec_cmd("nm-applet --indicator")
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
@@ -162,10 +163,10 @@ hl.bind(mod .. " + mouse:273",  hl.dsp.window.resize(), { mouse = true })
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
 hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true })
-hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
-hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
-hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl -p spotify,%any next"),       { locked = true })
+hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl -p spotify,%any previous"),   { locked = true })
+hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl -p spotify,%any play-pause"), { locked = true })
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl -p spotify,%any play-pause"), { locked = true })
 
 ---- WINDOW RULES ----
 hl.window_rule({
@@ -178,6 +179,13 @@ hl.window_rule({
     name  = "fix-xwayland-drags",
     match = { class = "^$", title = "^$", xwayland = true, float = true, fullscreen = false, pin = false },
     no_focus = true,
+})
+
+-- Spotify lives on the scratchpad: SUPER+S shows/hides it
+hl.window_rule({
+    name      = "spotify-scratchpad",
+    match     = { class = "^spotify$" },
+    workspace = "special:magic silent",
 })
 
 -- Small utility windows float

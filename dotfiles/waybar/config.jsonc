@@ -11,7 +11,7 @@
     "margin-right": 12,
 
     "modules-left": ["custom/logo", "hyprland/workspaces", "hyprland/window"],
-    "modules-center": [],
+    "modules-center": ["mpris"],
     "modules-right": ["tray", "hyprland/language", "cpu", "memory", "bluetooth", "network", "pulseaudio", "clock"],
 
     "custom/logo": {
@@ -24,6 +24,23 @@
         "format": "{icon}",
         "format-icons": { "default": "○", "active": "●" },
         "persistent-workspaces": { "*": 3 }
+    },
+
+    // Now playing. Spotify wins when several players are open.
+    "mpris": {
+        "player": "spotify",
+        "format": "{player_icon}  {title} · {artist}",
+        "format-paused": "{status_icon}  {title} · {artist}",
+        "player-icons": { "default": "󰐊", "spotify": "" },
+        "status-icons": { "paused": "󰏤" },
+        "title-len": 32,
+        "artist-len": 24,
+        "tooltip-format": "{title}\n{artist} — {album}\n\nclick: play/pause · right: next · scroll: prev/next · middle: show Spotify",
+        "on-click": "playerctl -p spotify,%any play-pause",
+        "on-click-right": "playerctl -p spotify,%any next",
+        "on-click-middle": "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"magic\")'",
+        "on-scroll-up": "playerctl -p spotify,%any previous",
+        "on-scroll-down": "playerctl -p spotify,%any next"
     },
 
     "hyprland/window": { "max-length": 60, "separate-outputs": true },
