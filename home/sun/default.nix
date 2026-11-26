@@ -61,6 +61,7 @@ in
     cliphist # clipboard history
     grim # screenshots
     slurp # region selection
+    hyprpicker # freezes the screen during region screenshots
     brightnessctl
     playerctl
     pwvucontrol # audio mixer

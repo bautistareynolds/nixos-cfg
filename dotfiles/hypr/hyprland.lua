@@ -83,6 +83,9 @@ hl.animation({ leaf = "fade",       enabled = true, speed = 3, bezier = "easeOut
 hl.animation({ leaf = "layers",     enabled = true, speed = 3, bezier = "easeOut", style = "fade" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "easeOut", style = "slide" })
 
+-- Screenshot overlays appear/disappear instantly (a fade would end up in the capture).
+hl.layer_rule({ match = { namespace = "^(selection|hyprpicker)$" }, no_anim = true })
+
 -- Frosted glass behind the bar, launcher, notifications and dock.
 for _, ns in ipairs({ "waybar", "launcher", "notifications", "nwg-dock" }) do
     hl.layer_rule({ match = { namespace = "^(" .. ns .. ")$" }, blur = true, ignore_alpha = 0.2 })
@@ -129,7 +132,7 @@ hl.bind("ALT + Tab", function()
 end)
 
 -- Screenshots: Print = region to clipboard, SHIFT+Print = full screen to ~/Pictures/Screenshots
-hl.bind("Print", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))
+hl.bind("Print", hl.dsp.exec_cmd("~/.config/hypr/screenshot.sh")) -- freezes screen; Print again cancels
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd('mkdir -p ~/Pictures/Screenshots && grim ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png'))
 
 -- Focus with arrows

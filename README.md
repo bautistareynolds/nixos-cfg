@@ -79,7 +79,7 @@ Broke something? Pick an older generation in the boot menu, or
 | ALT+Tab | next window |
 | SUPER+L | lock |
 | SUPER+V | clipboard history |
-| Print / SHIFT+Print | region → clipboard / full screen → ~/Pictures/Screenshots |
+| Print / SHIFT+Print | region (screen freezes; Print again cancels) → clipboard / full screen → ~/Pictures/Screenshots |
 | SUPER+1..0 (+SHIFT) | go to / move window to workspace |
 | SUPER+M | exit Hyprland |
 | Alt+Shift | switch keyboard layout (latam ↔ us) |
