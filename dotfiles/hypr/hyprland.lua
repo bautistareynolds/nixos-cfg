@@ -107,6 +107,7 @@ hl.config({
         -- custom:caps_unlock_on_press -> Caps Lock turns off on press (fixes "HEllo"); see ~/nixos-cfg/dotfiles/xkb
         kb_options   = "grp:alt_shift_toggle,custom:caps_unlock_on_press",
         follow_mouse = 1,
+        numlock_by_default = true,
         sensitivity  = 0,
     },
 })
@@ -149,6 +150,10 @@ hl.bind(mod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
+-- Move the current workspace (with its windows) to the monitor on the left/right
+hl.bind(mod .. " + ALT + left",  hl.dsp.workspace.move({ monitor = "l" }))
+hl.bind(mod .. " + ALT + right", hl.dsp.workspace.move({ monitor = "r" }))
+
 -- Workspaces 1-10, SHIFT moves the window there
 for i = 1, 10 do
     local key = i % 10
@@ -174,6 +179,13 @@ hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl -p spotify,%any next"),    
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl -p spotify,%any previous"),   { locked = true })
 hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl -p spotify,%any play-pause"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl -p spotify,%any play-pause"), { locked = true })
+
+---- WORKSPACE RULES ----
+-- Workspaces 1-10 open on the main monitor; the second one gets whatever is left
+-- over. Move one across with SUPER+ALT+left/right.
+for i = 1, 10 do
+    hl.workspace_rule({ workspace = tostring(i), monitor = "DP-3", default = (i == 1) })
+end
 
 ---- WINDOW RULES ----
 hl.window_rule({

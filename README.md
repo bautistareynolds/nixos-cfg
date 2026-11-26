@@ -81,6 +81,7 @@ Broke something? Pick an older generation in the boot menu, or
 | SUPER+V | clipboard history |
 | Print / SHIFT+Print | region (screen freezes; Print again cancels) → clipboard / full screen → ~/Pictures/Screenshots |
 | SUPER+1..0 (+SHIFT) | go to / move window to workspace |
+| SUPER+ALT+left/right | move current workspace to the other monitor |
 | SUPER+M | exit Hyprland |
 | Alt+Shift | switch keyboard layout (latam ↔ us) |
 
