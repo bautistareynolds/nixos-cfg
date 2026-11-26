@@ -16,10 +16,6 @@ source = "builtin"
 builtin = "Noctalia"
 mode = "dark"
 
-# Bar as a sidebar on the right edge.
-[bar.default]
-position = "right"
-
 # No popup when toggling Caps Lock / Num Lock.
 [osd.kinds]
 lock_keys = false
