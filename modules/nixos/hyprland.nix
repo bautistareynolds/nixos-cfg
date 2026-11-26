@@ -56,7 +56,10 @@
   # Polkit agent (password prompts for GUI apps). Exposed under
   # /run/current-system/sw/libexec so hyprland.lua can start it by a stable path.
   security.polkit.enable = true;
-  environment.systemPackages = [ pkgs.hyprpolkitagent ];
+  environment.systemPackages = [
+    pkgs.hyprpolkitagent
+    pkgs.nautilus-python # see the Nautilus note below
+  ];
   environment.pathsToLink = [ "/libexec" ];
 
   # Battery/power-profile info for Caelestia's panels (it logs warnings without them).
@@ -73,12 +76,9 @@
   # GTK portal: file chooser dialogs and settings (dark mode, fonts) for GTK apps.
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
 
-  # Nautilus "Open in Terminal" context menu entry. "custom" = the Ghostty
-  # command set in home/sun (dconf custom-local-command).
-  programs.nautilus-open-any-terminal = {
-    enable = true;
-    terminal = "custom";
-  };
+  # Python extensions for Nautilus. Ghostty ships one: right-click > "Open in
+  # Ghostty" opens a terminal in the current folder.
+  environment.sessionVariables.NAUTILUS_4_EXTENSION_DIR = "${pkgs.nautilus-python}/lib/nautilus/extensions-4";
 
   services.gvfs.enable = true; # trash, mounting USB drives in the file manager
   services.udisks2.enable = true;

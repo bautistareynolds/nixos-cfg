@@ -23,3 +23,8 @@ keybind = ctrl+v=paste_from_clipboard
 # hyprland.lua) so new terminals open instantly instead of cold-starting GTK.
 gtk-single-instance = true
 quit-after-last-window-closed = false
+
+# Ctrl+Delete deletes the next word, Ctrl+Backspace the previous one (as in
+# most editors). Sends the readline codes for kill-word / backward-kill-word.
+keybind = ctrl+delete=text:\x1bd
+keybind = ctrl+backspace=text:\x17
