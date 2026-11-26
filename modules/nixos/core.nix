@@ -33,6 +33,21 @@
     extraGroups = [ "wheel" "networkmanager" "video" "audio" "input" ];
   };
 
+  # Passwordless `sudo nixos-rebuild` (the `nrs` alias) so agents and scripts
+  # can apply the config. Note: this is effectively root, since a rebuild can
+  # apply any config. Everything else still asks for the password.
+  security.sudo.extraRules = [
+    {
+      users = [ "sun" ];
+      commands = [
+        {
+          command = "/run/current-system/sw/bin/nixos-rebuild";
+          options = [ "NOPASSWD" ];
+        }
+      ];
+    }
+  ];
+
   # Bare minimum system-wide; user apps live in home/sun.
   environment.systemPackages = with pkgs; [
     git
@@ -41,6 +56,10 @@
     curl
     unzip
   ];
+
+  # Lets generic (non-Nix) Linux binaries run. Needed by Claude Desktop, which
+  # downloads its own `claude` CLI binary for Code/Cowork sessions.
+  programs.nix-ld.enable = true;
 
   programs.dconf.enable = true; # GTK apps store settings here
   services.fwupd.enable = true; # firmware updates

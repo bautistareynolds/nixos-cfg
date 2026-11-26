@@ -1,5 +1,5 @@
 # User environment for sun: apps, and links to the hand-written dotfiles.
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 let
   # Dotfiles are linked straight from the repo (not copied into the nix store),
   # so you can edit them and reload live, and they're still tracked in git.
@@ -34,6 +34,12 @@ in
     ffmpeg
     yt-dlp
     _7zz
+
+    # Claude: CLI from unstable (stable lags many versions behind, and the
+    # older build doesn't offer the current models). Desktop app from its
+    # flake, so it's declarative instead of a `nix profile` install.
+    unstable.claude-code
+    inputs.claude-desktop.packages.${pkgs.system}.default
 
     # desktop plumbing (Hyprland doesn't ship these)
     kitty # terminal
