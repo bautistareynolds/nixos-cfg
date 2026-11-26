@@ -73,10 +73,11 @@
   # GTK portal: file chooser dialogs and settings (dark mode, fonts) for GTK apps.
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
 
-  # Nautilus "Open in Terminal" context menu entry.
+  # Nautilus "Open in Terminal" context menu entry. "custom" = the Ghostty
+  # command set in home/sun (dconf custom-local-command).
   programs.nautilus-open-any-terminal = {
     enable = true;
-    terminal = "ghostty";
+    terminal = "custom";
   };
 
   services.gvfs.enable = true; # trash, mounting USB drives in the file manager

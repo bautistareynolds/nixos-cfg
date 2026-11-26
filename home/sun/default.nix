@@ -41,6 +41,7 @@ in
     ffmpeg
     yt-dlp
     _7zz
+    (callPackage ../../pkgs/eigenwallet.nix { }) # BTC -> XMR atomic swaps
 
     # Claude: CLI from unstable (stable lags many versions behind, and the
     # older build doesn't offer the current models). Desktop app from its
@@ -143,6 +144,15 @@ in
     cursor-size = 24;
     font-name = "Inter 11";
     monospace-font-name = "JetBrainsMono Nerd Font 11";
+  };
+
+  # Nautilus: right-click > "Open in Terminal", or Ctrl+G, opens Ghostty in the
+  # current folder. Custom command because Ghostty runs as one background
+  # instance, which ignores a plain --working-directory on a second launch.
+  # (terminal = "custom" is set, and locked, in modules/nixos/hyprland.nix.)
+  dconf.settings."com/github/stunkymonkey/nautilus-open-any-terminal" = {
+    custom-local-command = "ghostty +new-window --working-directory=%s";
+    keybindings = "<Ctrl>g";
   };
 
   xdg.mimeApps = {
