@@ -1,9 +1,14 @@
-// macOS-style menu bar. https://github.com/Alexays/Waybar/wiki
+// Floating "island" bar, styled to match the dock. https://github.com/Alexays/Waybar/wiki
 // Reload after editing: `pkill -SIGUSR2 waybar`
 {
     "layer": "top",
     "position": "top",
-    "height": 30,
+    "height": 34,
+    // Floating: the bar itself is transparent, the module groups are styled
+    // as separate frosted pills in style.css.
+    "margin-top": 8,
+    "margin-left": 12,
+    "margin-right": 12,
 
     "modules-left": ["custom/logo", "hyprland/workspaces", "hyprland/window"],
     "modules-center": [],

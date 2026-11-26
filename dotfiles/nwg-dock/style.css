@@ -30,3 +30,13 @@ button:hover {
 button:focus {
     background-color: rgba(255, 255, 255, 0.18);
 }
+
+/* Hover label: GTK places it over the icon on layer-shell, so lift it above
+   the dock (the margin is transparent space inside the tooltip window). */
+tooltip {
+    margin-bottom: 34px;
+    background: rgba(40, 40, 46, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    color: #f2f2f2;
+}
