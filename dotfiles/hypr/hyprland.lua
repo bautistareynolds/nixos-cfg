@@ -3,9 +3,9 @@
 -- Edits apply live on save; no nixos-rebuild needed (this file is symlinked from ~/nixos-cfg/dotfiles).
 
 ---- MONITORS ----
--- Run `hyprctl monitors all` to see names/modes. "highrr" = highest refresh rate
--- at the highest resolution ("preferred" picked 60 Hz on the 144 Hz panel).
-hl.monitor({ output = "", mode = "highrr", position = "auto", scale = "auto" })
+-- Run `hyprctl monitors all` to see names/modes. Explicit mode on purpose:
+-- "preferred" picks 60 Hz, and "highrr" picks 1080p@143.98 over 1440p@143.97 (blurry).
+hl.monitor({ output = "", mode = "2560x1440@143.97", position = "auto", scale = 1 })
 
 ---- PROGRAMS ----
 local terminal    = "kitty"   -- TODO: ghostty once installed
