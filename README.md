@@ -109,8 +109,10 @@ generates a colour scheme from the wallpaper and applies it to other apps.
 - **Settings:** `dotfiles/caelestia/shell.json` → `~/.config/caelestia/`, in git, applies
   live. The Nexus settings app writes the same file, so GUI changes show up in `git diff`.
   Optional `cli.json` next to it controls the theming (e.g. `{"theme": {"enableHtop": false}}`).
-- **Wallpaper:** `caelestia wallpaper -f <image>` (or the launcher). Run it once after a
-  fresh install; the choice is stored in `~/.local/state/caelestia`, not in git.
+- **Wallpaper:** tap SUPER, type `>wallpaper `, pick one. The list comes from
+  `~/Pictures/Wallpapers` (not in git). Or `caelestia wallpaper -f <image>`. After a fresh
+  install, set it once; the choice is stored in `~/.local/state/caelestia`.
+  `dotfiles/wallpapers/` only holds the login screen's wallpaper.
 - **What it writes outside the repo**, regenerated on every wallpaper change, safe to delete:
   `~/.config/gtk-{3,4}.0/gtk.css`, `qtengine/`, `fuzzel/`, `btop/`, `htop/`, `nvtop/`,
   `cava/`, `zed/themes/`, and dconf gtk-theme / icon-theme / color-scheme.
