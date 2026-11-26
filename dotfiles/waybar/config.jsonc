@@ -1,15 +1,27 @@
-// https://github.com/Alexays/Waybar/wiki
-// Reload after editing: `pkill waybar; waybar &` (or SIGUSR2: `pkill -SIGUSR2 waybar`)
+// macOS-style menu bar. https://github.com/Alexays/Waybar/wiki
+// Reload after editing: `pkill -SIGUSR2 waybar`
 {
     "layer": "top",
     "position": "top",
     "height": 30,
 
-    "modules-left": ["hyprland/workspaces", "hyprland/window"],
-    "modules-center": ["clock"],
-    "modules-right": ["tray", "hyprland/language", "pulseaudio", "bluetooth", "network", "cpu", "memory"],
+    "modules-left": ["custom/logo", "hyprland/workspaces", "hyprland/window"],
+    "modules-center": [],
+    "modules-right": ["tray", "hyprland/language", "cpu", "memory", "bluetooth", "network", "pulseaudio", "clock"],
 
-    "hyprland/window": { "max-length": 60 },
+    "custom/logo": {
+        "format": "\uf313",
+        "tooltip": false,
+        "on-click": "pkill -x fuzzel || fuzzel"
+    },
+
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "format-icons": { "default": "○", "active": "●" },
+        "persistent-workspaces": { "*": 3 }
+    },
+
+    "hyprland/window": { "max-length": 60, "separate-outputs": true },
     "hyprland/language": { "format": "{short}" },
 
     "clock": {
@@ -17,20 +29,23 @@
         "tooltip-format": "<tt>{calendar}</tt>"
     },
 
-    "tray": { "spacing": 8 },
+    "tray": { "spacing": 10, "icon-size": 16 },
 
     "pulseaudio": {
-        "format": "{icon} {volume}%",
-        "format-muted": "󰝟 muted",
+        "format": "{icon}",
+        "format-muted": "󰝟",
         "format-icons": { "default": ["󰕿", "󰖀", "󰕾"] },
-        "on-click": "pavucontrol",
-        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+        "tooltip-format": "{desc} · {volume}%",
+        "on-click": "pwvucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
     },
 
     "bluetooth": {
         "format": "󰂯",
         "format-off": "󰂲",
-        "format-connected": "󰂱 {num_connections}",
+        "format-connected": "󰂱",
         "tooltip-format-connected": "{device_enumerate}",
         "tooltip-format-enumerate-connected": "{device_alias} {device_battery_percentage}%",
         "on-click": "overskride"
@@ -38,12 +53,13 @@
 
     "network": {
         "format-ethernet": "󰈀",
-        "format-wifi": "󰖩 {essid}",
+        "format-wifi": "󰖩",
         "format-disconnected": "󰖪",
         "tooltip-format": "{ifname} {ipaddr}",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)",
         "on-click": "nm-connection-editor"
     },
 
-    "cpu": { "format": "󰻠 {usage}%", "on-click": "mission-center" },
-    "memory": { "format": "󰍛 {percentage}%", "on-click": "mission-center" }
+    "cpu": { "format": "󰻠 {usage}%", "interval": 3, "on-click": "missioncenter" },
+    "memory": { "format": "󰍛 {percentage}%", "interval": 3, "on-click": "missioncenter" }
 }

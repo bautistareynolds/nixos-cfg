@@ -1,22 +1,29 @@
--- Hyprland 0.55+ config (Lua). Bare bones on purpose - rice later.
+-- Hyprland 0.55+ config (Lua). macOS-ish look: frosted bar/dock/launcher, soft shadows.
 -- Wiki: https://wiki.hypr.land/Configuring/Start/
 -- Edits apply live on save; no nixos-rebuild needed (this file is symlinked from ~/nixos-cfg/dotfiles).
 
 ---- MONITORS ----
--- Run `hyprctl monitors all` to see names/modes. Explicit mode on purpose:
--- "preferred" picks 60 Hz, and "highrr" picks 1080p@143.98 over 1440p@143.97 (blurry).
-hl.monitor({ output = "", mode = "2560x1440@143.97", position = "auto", scale = 1 })
+-- Run `hyprctl monitors all` to see names/modes.
+-- Main: Gigabyte G27Q. Explicit mode on purpose: "preferred" picks 60 Hz, and
+-- "highrr" picks 1080p@143.98 over 1440p@143.97 (non-native = blurry).
+hl.monitor({ output = "DP-3", mode = "2560x1440@143.97", position = "0x0", scale = 1 })
+-- Second: Philips 243V5 (1080p), to the right.
+hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "2560x0", scale = 1 })
+-- Anything else plugged in.
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 
 ---- PROGRAMS ----
-local terminal    = "kitty"   -- TODO: ghostty once installed
-local fileManager = "thunar"  -- TODO: nautilus once installed
+local terminal    = "ghostty"
+local fileManager = "nautilus --new-window"
 local menu        = "pkill -x fuzzel || fuzzel" -- toggle: tap again to close
 local taskManager = "missioncenter"
 
 ---- AUTOSTART ----
 hl.on("hyprland.start", function()
     hl.exec_cmd("/run/current-system/sw/libexec/hyprpolkitagent")
+    hl.exec_cmd("swaybg -m fill -i ~/nixos-cfg/dotfiles/wallpapers/silk.jpg")
     hl.exec_cmd("waybar")
+    hl.exec_cmd("nwg-dock-hyprland -d -i 44 --mb 8 -c 'pkill -x fuzzel || fuzzel'")
     hl.exec_cmd("mako")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("nm-applet --indicator")
@@ -25,33 +32,61 @@ hl.on("hyprland.start", function()
 end)
 
 ---- ENVIRONMENT ----
+hl.env("XCURSOR_THEME", "Bibata-Modern-Classic")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
 ---- LOOK AND FEEL ----
 hl.config({
     general = {
-        gaps_in     = 5,
-        gaps_out    = 10,
-        border_size = 2,
+        gaps_in     = 6,
+        gaps_out    = 12,
+        border_size = 1,
         col = {
-            active_border   = "rgba(33ccffee)",
-            inactive_border = "rgba(595959aa)",
+            active_border   = "rgba(ffffff40)",
+            inactive_border = "rgba(ffffff14)",
         },
         layout = "dwindle",
     },
     decoration = {
-        rounding = 8,
-        shadow = { enabled = false },
-        blur   = { enabled = true, size = 3, passes = 1 },
+        rounding = 12,
+        shadow = {
+            enabled      = true,
+            range        = 24,
+            render_power = 3,
+            color        = "rgba(00000066)",
+        },
+        blur = {
+            enabled  = true,
+            size     = 8,
+            passes   = 3,
+            noise    = 0.02,
+            vibrancy = 0.2,
+        },
     },
     animations = { enabled = true },
     dwindle = { preserve_split = true },
     misc = {
         force_default_wallpaper = 0,
         disable_hyprland_logo   = true,
+        middle_click_paste      = false, -- middle click = autoscroll in browsers
     },
 })
+
+-- Smooth, slightly springy motion (roughly macOS's ease-out).
+hl.curve("easeOut", { type = "bezier", points = { { 0.16, 1 }, { 0.3, 1 } } })
+hl.curve("spring",  { type = "bezier", points = { { 0.34, 1.3 }, { 0.64, 1 } } })
+hl.animation({ leaf = "windowsIn",  enabled = true, speed = 4, bezier = "spring",  style = "popin 85%" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 3, bezier = "easeOut", style = "popin 85%" })
+hl.animation({ leaf = "windowsMove", enabled = true, speed = 4, bezier = "easeOut" })
+hl.animation({ leaf = "fade",       enabled = true, speed = 3, bezier = "easeOut" })
+hl.animation({ leaf = "layers",     enabled = true, speed = 3, bezier = "easeOut", style = "fade" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "easeOut", style = "slide" })
+
+-- Frosted glass behind the bar, launcher, notifications and dock.
+for _, ns in ipairs({ "waybar", "launcher", "notifications", "nwg-dock" }) do
+    hl.layer_rule({ match = { namespace = "^(" .. ns .. ")$" }, blur = true, ignore_alpha = 0.2 })
+end
 
 ---- INPUT ----
 hl.config({
@@ -72,15 +107,26 @@ hl.bind(mod .. " + Q", hl.dsp.exec_cmd(terminal))
 hl.bind(mod .. " + C", hl.dsp.window.close())
 hl.bind(mod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mod .. " + R", hl.dsp.exec_cmd(menu))
-hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
+-- Tap SUPER alone = launcher (fires on release, only if no other key was pressed)
+hl.bind(mod .. " + SUPER_L", hl.dsp.exec_cmd(menu), { release = true })
+hl.bind(mod .. " + T", hl.dsp.window.float({ action = "toggle" }))
+-- SUPER+F maximizes (keeps browser URL bars visible); SUPER+SHIFT+F is true fullscreen.
+-- mode = "maximized" instead of mode = 1: the numeric form is broken in 0.55.
+hl.bind(mod .. " + F",         hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
+hl.bind(mod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 hl.bind(mod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mod .. " + J", hl.dsp.layout("togglesplit"))
 hl.bind(mod .. " + L", hl.dsp.exec_cmd("loginctl lock-session"))
 hl.bind(mod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 
 -- Clipboard history
-hl.bind(mod .. " + SHIFT + V", hl.dsp.exec_cmd("cliphist list | fuzzel --dmenu | cliphist decode | wl-copy"))
+hl.bind(mod .. " + V", hl.dsp.exec_cmd("cliphist list | fuzzel --dmenu --prompt '󰅌  ' | cliphist decode | wl-copy"))
+
+-- Alt+Tab: next window, raised to the top (so floating windows come forward too)
+hl.bind("ALT + Tab", function()
+    hl.dispatch(hl.dsp.window.cycle_next())
+    hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
+end)
 
 -- Screenshots: Print = region to clipboard, SHIFT+Print = full screen to ~/Pictures/Screenshots
 hl.bind("Print", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))
@@ -134,6 +180,6 @@ hl.window_rule({
 -- Small utility windows float
 hl.window_rule({
     name  = "float-utilities",
-    match = { class = "^(org.pulseaudio.pavucontrol|io.github.kaii_lb.Overskride|nm-connection-editor)$" },
+    match = { class = "^(com.saivert.pwvucontrol|io.github.kaii_lb.Overskride|nm-connection-editor|org.gnome.Loupe|org.gnome.FileRoller)$" },
     float = true,
 })

@@ -1,0 +1,32 @@
+/* nwg-dock-hyprland: macOS-style frosted dock. Restart it to apply. */
+window {
+    background: rgba(40, 40, 46, 0.55);
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+#box {
+    padding: 6px 8px;
+}
+
+button, image {
+    background: none;
+    border: none;
+    box-shadow: none;
+    color: #e6e6e6;
+}
+
+button {
+    padding: 4px;
+    margin: 0 2px;
+    border-radius: 12px;
+}
+
+button:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* running-app indicator dot */
+button:focus {
+    background-color: rgba(255, 255, 255, 0.18);
+}

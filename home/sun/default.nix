@@ -15,6 +15,10 @@ in
     "hypr".source = link "hypr";
     "waybar".source = link "waybar";
     "xkb".source = link "xkb"; # custom keyboard options (caps lock fix)
+    "ghostty".source = link "ghostty";
+    "fuzzel".source = link "fuzzel";
+    "mako".source = link "mako";
+    "nwg-dock-hyprland".source = link "nwg-dock";
   };
 
   home.packages = with pkgs; [
@@ -27,7 +31,11 @@ in
     nixfmt
 
     # apps
-    google-chrome
+    # Middle-click autoscroll (Windows-style). The warning bar this flag causes
+    # is hidden by a policy in modules/nixos/browsers.nix.
+    (google-chrome.override {
+      commandLineArgs = "--enable-blink-features=MiddleClickAutoscroll";
+    })
     qbittorrent
     spotify
     mpv
@@ -42,7 +50,7 @@ in
     inputs.claude-desktop.packages.${pkgs.system}.default
 
     # desktop plumbing (Hyprland doesn't ship these)
-    kitty # terminal
+    ghostty # terminal
     fuzzel # app launcher
     waybar # bar
     mako # notifications
@@ -54,11 +62,16 @@ in
     slurp # region selection
     brightnessctl
     playerctl
-    pavucontrol # audio mixer
+    pwvucontrol # audio mixer
     networkmanagerapplet # wifi tray icon
-    thunar # file manager
+    nautilus # file manager
+    ffmpegthumbnailer # video thumbnails in nautilus
+    loupe # image viewer
+    file-roller # archives (nautilus "Extract here")
+    swaybg # wallpaper
+    unstable.nwg-dock-hyprland # dock (stable 0.4.8 predates Hyprland 0.55's Lua config)
     nwg-look # GTK theme picker
-    adwaita-icon-theme
+    adwaita-icon-theme # fallback icons
 
     # system tools
     mission-center # task manager (GUI)
@@ -68,7 +81,13 @@ in
     fastfetch
   ];
 
-  programs.firefox.enable = true;
+  programs.firefox = {
+    enable = true;
+    policies.Preferences."general.autoScroll" = {
+      Value = true;
+      Status = "default"; # still changeable in about:preferences
+    };
+  };
 
   programs.git = {
     enable = true;
@@ -85,8 +104,57 @@ in
     nrs = "sudo nixos-rebuild switch --flake ${repo}#nixos-desktop";
   };
 
-  # Dark mode for GTK / libadwaita apps.
-  dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+  # Look: libadwaita-style GTK3 theme (GTK4 apps use stock libadwaita), macOS-ish
+  # icons and cursor, Inter as the UI font.
+  gtk = {
+    enable = true;
+    theme = {
+      package = pkgs.adw-gtk3;
+      name = "adw-gtk3-dark";
+    };
+    iconTheme = {
+      package = pkgs.whitesur-icon-theme;
+      name = "WhiteSur-dark";
+    };
+    font = {
+      package = pkgs.inter;
+      name = "Inter";
+      size = 11;
+    };
+  };
+
+  home.pointerCursor = {
+    package = pkgs.bibata-cursors;
+    name = "Bibata-Modern-Classic";
+    size = 24;
+    gtk.enable = true;
+  };
+
+  # GTK4/libadwaita apps read these through the settings portal.
+  dconf.settings."org/gnome/desktop/interface" = {
+    color-scheme = "prefer-dark";
+    gtk-theme = "adw-gtk3-dark";
+    icon-theme = "WhiteSur-dark";
+    cursor-theme = "Bibata-Modern-Classic";
+    cursor-size = 24;
+    font-name = "Inter 11";
+    monospace-font-name = "JetBrainsMono Nerd Font 11";
+  };
+
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = {
+      "inode/directory" = "org.gnome.Nautilus.desktop";
+      # Login callbacks for Claude Desktop / Claude Code (the app registered these
+      # itself before Home Manager took over this file).
+      "x-scheme-handler/claude" = "com.anthropic.Claude.desktop";
+      "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";
+      "image/png" = "org.gnome.Loupe.desktop";
+      "image/jpeg" = "org.gnome.Loupe.desktop";
+      "image/webp" = "org.gnome.Loupe.desktop";
+      "image/gif" = "org.gnome.Loupe.desktop";
+    };
+  };
 
   programs.home-manager.enable = true;
 }

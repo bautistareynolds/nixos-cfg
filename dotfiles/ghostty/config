@@ -1,0 +1,20 @@
+# https://ghostty.org/docs/config/reference
+# Reload live: ctrl+shift+, (or restart ghostty)
+
+font-family = JetBrainsMono Nerd Font
+font-size = 12
+theme = Apple System Colors
+
+background-opacity = 0.9
+window-decoration = none
+window-padding-x = 12
+window-padding-y = 10
+cursor-style = bar
+mouse-hide-while-typing = true
+confirm-close-surface = false
+copy-on-select = false
+
+# Windows-style copy/paste: ctrl+c copies when text is selected, otherwise it
+# passes through as SIGINT ("performable:" = only fires if the action can run).
+keybind = performable:ctrl+c=copy_to_clipboard
+keybind = ctrl+v=paste_from_clipboard

@@ -7,12 +7,33 @@
     xwayland.enable = true;
   };
 
-  # Minimal text login screen that launches Hyprland.
-  services.greetd = {
+  # Graphical login screen (greetd + ReGreet), themed to match the desktop.
+  # The wallpaper is copied into the nix store: the greeter user can't read ~/.
+  programs.regreet = {
     enable = true;
-    settings.default_session = {
-      user = "greeter";
-      command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --asterisks --cmd start-hyprland";
+    theme = {
+      package = pkgs.adw-gtk3;
+      name = "adw-gtk3-dark";
+    };
+    iconTheme = {
+      package = pkgs.whitesur-icon-theme;
+      name = "WhiteSur-dark";
+    };
+    cursorTheme = {
+      package = pkgs.bibata-cursors;
+      name = "Bibata-Modern-Classic";
+    };
+    font = {
+      package = pkgs.inter;
+      name = "Inter";
+      size = 13;
+    };
+    settings = {
+      background = {
+        path = ../../dotfiles/wallpapers/silk.jpg;
+        fit = "Cover";
+      };
+      GTK.application_prefer_dark_theme = true;
     };
   };
 
@@ -31,12 +52,22 @@
 
   environment.sessionVariables.NIXOS_OZONE_WL = "1"; # Chrome/Electron apps run native Wayland
 
+  # GTK portal: file chooser dialogs and settings (dark mode, fonts) for GTK apps.
+  xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+
+  # Nautilus "Open in Terminal" context menu entry.
+  programs.nautilus-open-any-terminal = {
+    enable = true;
+    terminal = "ghostty";
+  };
+
   services.gvfs.enable = true; # trash, mounting USB drives in the file manager
   services.udisks2.enable = true;
 
   fonts.packages = with pkgs; [
     noto-fonts
     noto-fonts-color-emoji
+    inter # UI font (closest free match to SF Pro)
     nerd-fonts.jetbrains-mono
   ];
 }

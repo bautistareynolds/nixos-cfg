@@ -4,5 +4,6 @@
     ./audio.nix
     ./bluetooth.nix
     ./hyprland.nix
+    ./browsers.nix
   ];
 }

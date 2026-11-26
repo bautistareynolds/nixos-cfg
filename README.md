@@ -11,11 +11,15 @@ modules/nixos/                 system modules, one concern per file
   core.nix                     boot, nix settings, locale, network, user
   audio.nix                    pipewire
   bluetooth.nix                bluez (+ controller pairing fix)
-  hyprland.nix                 hyprland, greetd login, polkit, portals, fonts
+  hyprland.nix                 hyprland, regreet login, polkit, portals, fonts
+  browsers.nix                 Chrome policy (hides the autoscroll flag warning)
 home/sun/default.nix           user apps + links dotfiles into ~/.config
 dotfiles/                      plain config files, edited directly
   hypr/                        hyprland.lua, hyprlock.conf, hypridle.conf
-  waybar/                      config.jsonc, style.css
+  waybar/                      menu bar: config.jsonc, style.css
+  ghostty/ fuzzel/ mako/       terminal, launcher, notifications
+  nwg-dock/                    dock style (auto-hides; push the mouse to the bottom edge)
+  wallpapers/                  silk.jpg (+ the script that generated it)
   xkb/                         custom keyboard option (caps lock fix)
 ```
 
@@ -48,7 +52,7 @@ sudo env NIX_CONFIG="experimental-features = nix-command flakes" \
 reboot
 ```
 
-You land on a text login (tuigreet) that starts Hyprland.
+You land on a graphical login (ReGreet) that starts Hyprland.
 
 ## Day to day
 
@@ -67,11 +71,14 @@ Broke something? Pick an older generation in the boot menu, or
 
 | Keys | Action |
 | --- | --- |
-| SUPER+Q / R / E | terminal / launcher / file manager |
+| SUPER (tap) | launcher (also SUPER+R) |
+| SUPER+Q / E | terminal (ghostty) / file manager (nautilus) |
 | SUPER+C | close window |
-| SUPER+F / V | fullscreen / float |
+| SUPER+F / SUPER+SHIFT+F | maximize / real fullscreen |
+| SUPER+T | float |
+| ALT+Tab | next window |
 | SUPER+L | lock |
-| SUPER+SHIFT+V | clipboard history |
+| SUPER+V | clipboard history |
 | Print / SHIFT+Print | region → clipboard / full screen → ~/Pictures/Screenshots |
 | SUPER+1..0 (+SHIFT) | go to / move window to workspace |
 | SUPER+M | exit Hyprland |
@@ -81,7 +88,9 @@ Broke something? Pick an older generation in the boot menu, or
 
 - Task manager: `mission-center` (GUI, click CPU/RAM in waybar), `btop` (terminal)
 - Bluetooth: `overskride` (GUI, click BT icon in waybar), `bluetui` (terminal)
-- Audio: `pavucontrol` (click volume in waybar)
+- Audio: `pwvucontrol` (click volume in waybar; scroll on it to change volume)
+- Terminal: Ctrl+C copies if text is selected (otherwise interrupts), Ctrl+V pastes
+- Browsers: middle-click autoscroll in Chrome and Firefox (middle-click paste is off)
 
 ## Caps Lock "HEllo" fix
 
