@@ -30,6 +30,7 @@ end)
 
 ---- ENVIRONMENT ----
 hl.env("XCURSOR_THEME", "Bibata-Modern-Classic")
+hl.env("QS_ICON_THEME", "Papirus-Dark") -- icons in Caelestia's own windows (file picker, lock screen)
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
