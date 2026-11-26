@@ -132,6 +132,9 @@ hl.bind(mod .. " + J", hl.dsp.layout("togglesplit"))
 hl.bind(mod .. " + L", hl.dsp.exec_cmd("caelestia shell lock lock"))
 hl.bind(mod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 
+-- Ctrl+G: terminal in the folder Nautilus is showing (passed through in other apps)
+hl.bind("CTRL + G", hl.dsp.exec_cmd("~/.config/hypr/nautilus-terminal.py"))
+
 -- Clipboard history
 hl.bind(mod .. " + V", hl.dsp.exec_cmd("caelestia clipboard"))
 

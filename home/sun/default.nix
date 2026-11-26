@@ -146,13 +146,14 @@ in
     monospace-font-name = "JetBrainsMono Nerd Font 11";
   };
 
-  # Nautilus: right-click > "Open in Terminal", or Ctrl+G, opens Ghostty in the
-  # current folder. Custom command because Ghostty runs as one background
-  # instance, which ignores a plain --working-directory on a second launch.
-  # (terminal = "custom" is set, and locked, in modules/nixos/hyprland.nix.)
+  # Nautilus: right-click > "Open in Terminal" opens Ghostty in the current
+  # folder. Custom command because Ghostty runs as one background instance,
+  # which ignores a plain --working-directory on a second launch. (terminal =
+  # "custom" is set, and locked, in modules/nixos/hyprland.nix.) The extension's
+  # own shortcut is broken on Nautilus 49+, so Ctrl+G lives in hyprland.lua.
   dconf.settings."com/github/stunkymonkey/nautilus-open-any-terminal" = {
     custom-local-command = "ghostty +new-window --working-directory=%s";
-    keybindings = "<Ctrl>g";
+    keybindings = ""; # broken upstream; see above
   };
 
   xdg.mimeApps = {
