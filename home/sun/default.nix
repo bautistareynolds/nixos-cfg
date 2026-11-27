@@ -68,6 +68,7 @@ in
     brightnessctl
     playerctl
     nautilus # file manager
+    zenity # dialogs for Nautilus scripts (dotfiles/nautilus/scripts)
     ffmpegthumbnailer # video thumbnails in nautilus
     loupe # image viewer
     file-roller # archives (nautilus "Extract here")
