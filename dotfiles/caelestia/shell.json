@@ -2,42 +2,44 @@
     "bar": {
         "statusIcons": [
             {
-                "id": "lockStatus",
-                "enabled": false
+                "enabled": false,
+                "id": "lockStatus"
             },
             {
-                "id": "audio",
-                "enabled": false
+                "enabled": false,
+                "id": "audio"
             },
             {
-                "id": "microphone",
-                "enabled": false
+                "enabled": false,
+                "id": "microphone"
             },
             {
-                "id": "kbLayout",
-                "enabled": false
+                "enabled": false,
+                "id": "kbLayout"
             },
             {
-                "id": "network",
-                "enabled": true
+                "enabled": true,
+                "id": "network"
             },
             {
-                "id": "bluetooth",
-                "enabled": true
+                "enabled": true,
+                "id": "bluetooth"
             },
             {
-                "id": "battery",
-                "enabled": false
+                "enabled": false,
+                "id": "battery"
             }
         ]
+    },
+    "services": {
+        "audioIncrement": 0.05,
+        "clockFormat": "TwentyFourHour",
+        "visualiserBars": 70,
+        "weatherUnits": "Celsius"
     },
     "utilities": {
         "toasts": {
             "capsLockChanged": false
         }
-    },
-    "services": {
-        "clockFormat": "TwentyFourHour",
-        "weatherUnits": "Celsius"
     }
 }

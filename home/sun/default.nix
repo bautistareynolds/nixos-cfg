@@ -1,5 +1,5 @@
 # User environment for sun: apps, and links to the hand-written dotfiles.
-{ config, pkgs, inputs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 let
   # Dotfiles are linked straight from the repo (not copied into the nix store),
   # so you can edit them and reload live, and they're still tracked in git.
@@ -145,6 +145,21 @@ in
     font-name = "Inter 11";
     monospace-font-name = "JetBrainsMono Nerd Font 11";
   };
+
+  # Standard folders (Downloads, Pictures, Templates, ...) so apps agree on them.
+  # Don't create the ones that don't exist yet (Desktop, Public, ...).
+  xdg.userDirs = {
+    enable = true;
+    createDirectories = false;
+  };
+
+  # Nautilus right-click > "New Document" lists the files in ~/Templates.
+  # Real files, not Home Manager links: Nautilus copies them, and copies of
+  # read-only store files would come out read-only.
+  home.activation.templates = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    mkdir -p "$HOME/Templates"
+    [ -e "$HOME/Templates/Empty File" ] || touch "$HOME/Templates/Empty File"
+  '';
 
   xdg.mimeApps = {
     enable = true;
