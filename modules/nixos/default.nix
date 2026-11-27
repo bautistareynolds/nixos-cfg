@@ -6,5 +6,6 @@
     ./hyprland.nix
     ./browsers.nix
     ./vpn.nix
+    ./wild-vpn.nix
   ];
 }
