@@ -15,6 +15,7 @@ in
     "hypr".source = link "hypr";
     "xkb".source = link "xkb"; # custom keyboard options (caps lock fix)
     "ghostty".source = link "ghostty";
+    "nautilus/scripts-accels".source = link "nautilus/scripts-accels";
     # shell.json / cli.json. Caelestia's settings app (Nexus) writes here too,
     # so GUI changes show up as git diffs.
     "caelestia".source = link "caelestia";
@@ -145,6 +146,9 @@ in
     font-name = "Inter 11";
     monospace-font-name = "JetBrainsMono Nerd Font 11";
   };
+
+  # Nautilus scripts (right-click > Scripts, plus shortcuts in scripts-accels).
+  xdg.dataFile."nautilus/scripts".source = link "nautilus/scripts";
 
   # Standard folders (Downloads, Pictures, Templates, ...) so apps agree on them.
   # Don't create the ones that don't exist yet (Desktop, Public, ...).

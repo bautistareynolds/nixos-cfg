@@ -76,6 +76,14 @@
   # GTK portal: file chooser dialogs and settings (dark mode, fonts) for GTK apps.
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
 
+  # Screen recording (Caelestia's recorder) without a password prompt: installs
+  # gsr-kms-server with the capability it needs. Same version as the
+  # gpu-screen-recorder Caelestia bundles (6.x, from unstable).
+  programs.gpu-screen-recorder = {
+    enable = true;
+    package = pkgs.unstable.gpu-screen-recorder;
+  };
+
   # Python extensions for Nautilus. Ghostty ships one: right-click > "Open in
   # Ghostty" opens a terminal in the current folder.
   environment.sessionVariables.NAUTILUS_4_EXTENSION_DIR = "${pkgs.nautilus-python}/lib/nautilus/extensions-4";

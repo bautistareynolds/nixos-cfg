@@ -92,7 +92,10 @@ Broke something? Pick an older generation in the boot menu, or
 - Wi-Fi, Bluetooth, audio, media, power: Caelestia's bar and its settings app (Nexus)
 - Task manager: `mission-center` (GUI), `btop` (terminal)
 - Fallbacks if the shell breaks: `bluetui` (bluetooth), `nmtui` (wifi), `btop`
-- Terminal: Ctrl+C copies if text is selected (otherwise interrupts), Ctrl+V pastes
+- Terminal: Ctrl+C copies if text is selected (otherwise interrupts), Ctrl+V pastes,
+  Ctrl+Delete / Ctrl+Backspace delete a word
+- Nautilus: Ctrl+Alt+N = new file (asks for a name; scripts in `dotfiles/nautilus/scripts`),
+  right-click > "Open in Ghostty" = terminal in the current folder
 - Browsers: middle-click autoscroll in Chrome and Firefox (middle-click paste is off)
 
 ## Caps Lock "HEllo" fix

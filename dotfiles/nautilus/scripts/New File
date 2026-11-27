@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Nautilus script: create an empty file in the current folder, asking for its
+# name with fuzzel. Shortcut: dotfiles/nautilus/scripts-accels. "dir/name" works
+# too (creates the folder).
+uri=${NAUTILUS_SCRIPT_CURRENT_URI#file://}
+dir=$(printf '%b' "${uri//%/\\x}") # undo URL encoding (%20 -> space)
+
+name=$(fuzzel --dmenu --prompt-only "New file: " </dev/null) || exit 0
+[ -n "$name" ] || exit 0
+
+path="$dir/$name"
+if [ -e "$path" ]; then
+    notify-send -a Files "Already exists" "$name"
+    exit 1
+fi
+mkdir -p "$(dirname "$path")" && touch "$path"
