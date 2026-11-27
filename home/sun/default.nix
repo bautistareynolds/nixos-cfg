@@ -27,6 +27,8 @@ in
     nodejs_latest
     go
     zed-editor
+    opencode
+    jq
     nil # nix language server (for zed)
     nixfmt
 
