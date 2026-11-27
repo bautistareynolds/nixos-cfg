@@ -13,6 +13,7 @@ modules/nixos/                 system modules, one concern per file
   bluetooth.nix                bluez (+ controller pairing fix)
   hyprland.nix                 hyprland, regreet login, polkit, portals, fonts
   browsers.nix                 Chrome policy (hides the autoscroll flag warning)
+  vpn.nix                      Mullvad VPN (daemon + app) and systemd-resolved
 home/sun/default.nix           user apps + links dotfiles into ~/.config
 pkgs/                          local packages (eigenwallet)
 NOTES.md                       known issues + what was tried
