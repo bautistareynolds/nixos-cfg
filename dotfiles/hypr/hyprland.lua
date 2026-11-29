@@ -22,7 +22,7 @@ local taskManager = "missioncenter"
 ---- AUTOSTART ----
 hl.on("hyprland.start", function()
     hl.exec_cmd("/run/current-system/sw/libexec/hyprpolkitagent")
-    hl.exec_cmd("caelestia-shell")
+    hl.exec_cmd("~/.config/hypr/caelestia-shell.sh") -- restarts the shell if it crashes, see there
     hl.exec_cmd("ghostty --initial-window=false") -- background instance: terminals open instantly
     hl.exec_cmd("wl-paste --type text --watch cliphist store") -- clipboard history (SUPER+V)
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
@@ -70,6 +70,9 @@ hl.config({
         force_default_wallpaper = 0,
         disable_hyprland_logo   = true,
         middle_click_paste      = false, -- middle click = autoscroll in browsers
+        -- Lets a new locker take over when the lock screen (Caelestia) dies,
+        -- instead of a permanent "lockscreen app died" screen.
+        allow_session_lock_restore = true,
     },
 })
 

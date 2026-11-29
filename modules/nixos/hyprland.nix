@@ -5,6 +5,12 @@
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
+    # From unstable (0.57+): 0.55 destroyed a monitor's wl_output the moment it
+    # reconnected under the same name (DP-3 briefly drops its link when waking
+    # from DPMS), killing every client still using it ("invalid object" ->
+    # Chrome/Electron/Caelestia crash). Fixed upstream in 50d301d3, 5b6b75ac.
+    package = pkgs.unstable.hyprland;
+    portalPackage = pkgs.unstable.xdg-desktop-portal-hyprland;
   };
 
   # Boot straight into Hyprland as sun, no login prompt. The login screen
@@ -59,7 +65,11 @@
   environment.systemPackages = [
     pkgs.hyprpolkitagent
     pkgs.nautilus-python # see the Nautilus note below
+    pkgs.hyprlock # backup locker if Caelestia dies while locked, see dotfiles/hypr/caelestia-shell.sh
   ];
+  # Lets hyprlock check the password. (Not programs.hyprlock: that also turns on
+  # hypridle, which would fight Caelestia's own idle handling.)
+  security.pam.services.hyprlock = { };
   environment.pathsToLink = [ "/libexec" ];
 
   # Battery/power-profile info for Caelestia's panels (it logs warnings without them).

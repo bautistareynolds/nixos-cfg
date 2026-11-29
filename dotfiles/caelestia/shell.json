@@ -41,5 +41,8 @@
         "toasts": {
             "capsLockChanged": false
         }
+    },
+    "lock": {
+        "useWallpaper": true
     }
 }
