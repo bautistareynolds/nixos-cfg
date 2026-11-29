@@ -22,6 +22,10 @@
       url = "github:poeck/claude-desktop-nix-flake";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+
+    # Google Antigravity (2.0 app, IDE, agy CLI): prebuilt binaries in an FHS env,
+    # bumped daily upstream. Keeps its own nixpkgs, the combination its CI tests.
+    antigravity.url = "github:jacopone/antigravity-nix";
   };
 
   outputs =

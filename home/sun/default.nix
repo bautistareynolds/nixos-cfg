@@ -19,6 +19,8 @@ in
     # shell.json / cli.json. Caelestia's settings app (Nexus) writes here too,
     # so GUI changes show up as git diffs.
     "caelestia".source = link "caelestia";
+    # The wild-operations profile (its folder name is Firefox's own): everything through Mullvad.
+    "mozilla/firefox/1y8218gn.wild-operations/user.js".source = link "firefox/wild-operations.js";
   };
 
   home.packages = with pkgs; [
@@ -26,9 +28,13 @@ in
     python314
     nodejs_latest
     go
+    gcc
     zed-editor
     opencode
     jq
+    netcat-openbsd # ~/.ssh/config.d/wild-vps's ProxyCommand
+    pnpm
+    sqlite
     nil # nix language server (for zed)
     nixfmt
 
@@ -51,6 +57,7 @@ in
     # flake, so it's declarative instead of a `nix profile` install.
     unstable.claude-code
     inputs.claude-desktop.packages.${pkgs.system}.default
+    inputs.antigravity.packages.${pkgs.system}.google-antigravity
 
     # desktop plumbing (Hyprland doesn't ship these)
     ghostty # terminal
@@ -112,7 +119,20 @@ in
   programs.bash.enable = true;
   home.shellAliases = {
     nrs = "sudo nixos-rebuild switch --flake ${repo}#nixos-desktop";
+    # Its own instance in wild's VPN namespace, beside an open everyday Firefox.
+    wild-firefox = "in-vpn firefox -P wild-operations --no-remote";
   };
+
+  # The VPS of wild's inbox extension is in ~/.ssh/config.d/wild-vps, outside
+  # this public repo: its address and domain must not be tied to this account.
+  # It reaches the VPS only through wild's VPN namespace (in-vpn nc).
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+    includes = [ "config.d/*" ];
+  };
+  # Holds the key's passphrase for the session, so agents helping can use it.
+  services.ssh-agent.enable = true;
 
   # Look: libadwaita-style GTK3 theme, Papirus icons, Bibata cursor, Inter font.
   # Caelestia recolours GTK on top of this (~/.config/gtk-*/gtk.css) from the
