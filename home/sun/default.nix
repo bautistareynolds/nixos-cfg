@@ -56,7 +56,16 @@ in
     # older build doesn't offer the current models). Desktop app from its
     # flake, so it's declarative instead of a `nix profile` install.
     unstable.claude-code
-    inputs.claude-desktop.packages.${pkgs.system}.default
+    # Override: the flake's auto-update has been failing since 2026-10 because
+    # newer releases need libpipewire. Drop this once upstream catches up.
+    (inputs.claude-desktop.packages.${pkgs.system}.default.overrideAttrs (old: {
+      version = "6.28899.6";
+      src = pkgs.fetchurl {
+        url = "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_6.28899.6_amd64.deb";
+        hash = "sha256-fjgWAdhlcBSWQ9Uum4nCZXWrEvp4iqQf/dTMpbBjjPg=";
+      };
+      buildInputs = old.buildInputs ++ [ pkgs.pipewire ];
+    }))
     inputs.antigravity.packages.${pkgs.system}.google-antigravity
 
     # desktop plumbing (Hyprland doesn't ship these)
