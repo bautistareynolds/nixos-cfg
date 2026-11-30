@@ -65,6 +65,20 @@ in
         hash = "sha256-fjgWAdhlcBSWQ9Uum4nCZXWrEvp4iqQf/dTMpbBjjPg=";
       };
       buildInputs = old.buildInputs ++ [ pkgs.pipewire ];
+      # 6.x sends notifications with appIcon = file:///.../icon.png, which
+      # Caelestia looks up as an icon name and shows a missing-icon checkerboard.
+      # Send the themed icon name instead, like 2.x did.
+      postInstall = (old.postInstall or "") + ''
+        asarRoot="$(mktemp -d)"
+        asar extract "$out/lib/claude-desktop/resources/app.asar" "$asarRoot"
+        n=$(perl -0pi -e '$n += s{appIcon:\(0,[\w\$]+\.pathToFileURL\)\([\w\$]+\(\)\)\.href}{appIcon:"claude-desktop"}g; END { print STDOUT $n // 0 }' "$asarRoot"/.vite/build/*.js)
+        if [[ "$n" -lt 1 ]]; then
+          echo "Could not patch notification appIcon" >&2
+          exit 1
+        fi
+        rm "$out/lib/claude-desktop/resources/app.asar"
+        asar pack --unpack "*.node" "$asarRoot" "$out/lib/claude-desktop/resources/app.asar"
+      '';
     }))
     inputs.antigravity.packages.${pkgs.system}.google-antigravity
 
