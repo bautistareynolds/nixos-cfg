@@ -140,6 +140,11 @@ in
 
   # Home Manager manages ~/.bashrc so aliases apply.
   programs.bash.enable = true;
+  # Secrets (export lines) live in ~/.config/secrets/env, mode 600, outside
+  # this repo and the world-readable Nix store. Interactive shells only.
+  programs.bash.initExtra = ''
+    [ -r ~/.config/secrets/env ] && . ~/.config/secrets/env
+  '';
   home.shellAliases = {
     nrs = "sudo nixos-rebuild switch --flake ${repo}#nixos-desktop";
     # Its own instance in wild's VPN namespace, beside an open everyday Firefox.
