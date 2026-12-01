@@ -125,7 +125,7 @@ hl.bind(mod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mod .. " + R", hl.dsp.exec_cmd(menu))
 -- Tap SUPER alone = launcher (fires on release, only if no other key was pressed)
 hl.bind(mod .. " + SUPER_L", hl.dsp.exec_cmd(menu), { release = true })
-hl.bind(mod .. " + T", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mod .. " + A", hl.dsp.window.float({ action = "toggle" }))
 -- SUPER+F maximizes (keeps browser URL bars visible); SUPER+SHIFT+F is true fullscreen.
 -- mode = "maximized" instead of mode = 1: the numeric form is broken in 0.55.
 hl.bind(mod .. " + F",         hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
@@ -138,10 +138,28 @@ hl.bind(mod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 
 -- Clipboard history
 hl.bind(mod .. " + V", hl.dsp.exec_cmd("caelestia clipboard"))
 
+-- Emoji/glyph picker (like Win+.): the pick goes to the clipboard, paste it
+hl.bind(mod .. " + period", hl.dsp.exec_cmd("caelestia emoji -p"))
+
 -- Alt+Tab: next window, raised to the top (so floating windows come forward too)
 hl.bind("ALT + Tab", function()
     hl.dispatch(hl.dsp.window.cycle_next())
     hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
+end)
+
+-- Windows-style stacking over a maximized window (SUPER+F), e.g. a video plus a
+-- floating notes window (SUPER+A): Hyprland already shows a floating window on
+-- top while it's focused; this sends it back behind once the maximized window
+-- is focused again (Alt+Tab, click, anything). Pinned windows stay on top.
+hl.on("window.active", function(w)
+    if not w or w.floating or not w.workspace then return end
+    local fs = w.workspace.fullscreen_window
+    if not fs or fs.address ~= w.address then return end
+    for _, other in ipairs(w.workspace:get_windows()) do
+        if other.floating and not other.pinned then
+            hl.dispatch(hl.dsp.window.alter_zorder({ mode = "bottom", window = other }))
+        end
+    end
 end)
 
 -- Screenshots: Print = region to clipboard, SHIFT+Print = full screen to ~/Pictures/Screenshots
