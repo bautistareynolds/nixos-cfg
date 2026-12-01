@@ -7,6 +7,9 @@
     efi.canTouchEfiVariables = true;
   };
 
+  # Newest mainline kernel instead of the default LTS.
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+
   nix = {
     settings = {
       experimental-features = [ "nix-command" "flakes" ];
