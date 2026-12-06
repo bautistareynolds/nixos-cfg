@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Windows-style region screenshot: freezes the screen, drag a region, it goes to
-# the clipboard. Pressing Print again (or Esc) while selecting cancels.
+# Windows-style region screenshot: freezes the screen, drag a region.
+#   screenshot.sh        -> copied to the clipboard (Print)
+#   screenshot.sh save   -> saved to ~/Pictures/Screenshots/<date>_<time>.png (SHIFT+Print)
+# Pressing the key again (or Esc) while selecting cancels.
 
 # Already selecting? Cancel that one instead of stacking a second.
 pkill -x slurp && exit 0
@@ -13,5 +15,17 @@ sleep 0.1 # let the frozen frame appear before selecting
 
 geom=$(slurp -d) || exit 0 # empty / cancelled
 sleep 0.05                 # let slurp's overlay disappear
-grim -g "$geom" - | wl-copy # captured while still frozen
-notify-send -a Screenshot -i camera-photo "Screenshot copied" -t 2000
+
+if [ "$1" = save ]; then
+  dir="$HOME/Pictures/Screenshots"
+  mkdir -p "$dir"
+  file="$dir/$(date +%F_%H-%M-%S).png"
+  if grim -g "$geom" "$file"; then # captured while still frozen
+    notify-send -a Screenshot -i "$file" "Screenshot saved" "$(basename "$file")" -t 2500
+  else
+    notify-send -a Screenshot -u critical "Screenshot failed" -t 4000
+  fi
+else
+  grim -g "$geom" - | wl-copy # captured while still frozen
+  notify-send -a Screenshot -i camera-photo "Screenshot copied" -t 2000
+fi

@@ -162,9 +162,9 @@ hl.on("window.active", function(w)
     end
 end)
 
--- Screenshots: Print = region to clipboard, SHIFT+Print = full screen to ~/Pictures/Screenshots
+-- Screenshots: Print = region to clipboard, SHIFT+Print = region saved to ~/Pictures/Screenshots
 hl.bind("Print", hl.dsp.exec_cmd("~/.config/hypr/screenshot.sh")) -- freezes screen; Print again cancels
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd('mkdir -p ~/Pictures/Screenshots && grim ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png'))
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("~/.config/hypr/screenshot.sh save")) -- same region select, saved to file
 
 -- Focus with arrows
 hl.bind(mod .. " + left",  hl.dsp.focus({ direction = "left" }))
