@@ -64,6 +64,10 @@ hl.config({
             vibrancy = 0.2,
         },
     },
+    -- Hyprland 0.57 turns on wide gamut when a fullscreen window carries HDR
+    -- metadata (YouTube, mpv). DP-3 is 8-bit, so that meant a modeset (black
+    -- screen for ~1s), a "not in 10-bit mode" warning and dim colors.
+    render = { cm_auto_hdr = 0 },
     animations = { enabled = true },
     dwindle = { preserve_split = true },
     misc = {
