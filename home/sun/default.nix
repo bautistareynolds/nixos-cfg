@@ -31,6 +31,22 @@ in
     gcc
     zed-editor
     opencode
+    # dsh; the npm build crashes on nixpkgs' node, this one is patched.
+    # Override: nixpkgs is still on 0.2.2-rc.3; 0.3.0-rc.2 is needed for
+    # DeepSeek-V4.1-Flash-1214. Drop once unstable catches up.
+    (unstable.deepseek-harness.overrideAttrs (finalAttrs: old: {
+      version = "0.3.0-rc.2";
+      src = old.src.override {
+        tag = "dsh-v${finalAttrs.version}";
+        hash = "sha256-1L2+Rg221B/iKItsdCkyxVndXncWdlSymiOYi8QCuXA=";
+      };
+      pnpmDeps = unstable.fetchPnpmDeps {
+        inherit (finalAttrs) pname version src;
+        pnpm = unstable.pnpm_11;
+        fetcherVersion = 4;
+        hash = "sha256-oevol6kvPwPsUuzVAzCaDhCf92OFB+hgJVa/0a/0GBg=";
+      };
+    }))
     jq
     netcat-openbsd # ~/.ssh/config.d/wild-vps's ProxyCommand
     pnpm
