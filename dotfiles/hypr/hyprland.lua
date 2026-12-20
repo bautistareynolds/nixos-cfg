@@ -26,6 +26,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("ghostty --initial-window=false") -- background instance: terminals open instantly
     hl.exec_cmd("wl-paste --type text --watch cliphist store") -- clipboard history (SUPER+V)
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
+    hl.exec_cmd("~/.config/hypr/clipsync-watch.sh") -- receives text the laptop sends (Ctrl+Alt+C there)
+    hl.exec_cmd("~/.config/hypr/laptop-tunnel.sh") -- laptop's dsh web at http://127.0.0.1:3080, auto-reconnects
     hl.exec_cmd("spotify") -- lands on the scratchpad (SUPER+S), see window rules
 end)
 
@@ -141,6 +143,8 @@ hl.bind(mod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 
 
 -- Clipboard history
 hl.bind(mod .. " + V", hl.dsp.exec_cmd("caelestia clipboard"))
+-- Send clipboard text to the Windows laptop (Ctrl+Alt+C on the laptop sends the other way)
+hl.bind(mod .. " + SHIFT + C", hl.dsp.exec_cmd("~/.config/hypr/clipsync-send.sh"))
 
 -- Emoji/glyph picker (like Win+.): the pick goes to the clipboard, paste it
 hl.bind(mod .. " + period", hl.dsp.exec_cmd("caelestia emoji -p"))
