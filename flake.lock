@@ -6,11 +6,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796109520,
-        "narHash": "sha256-BSwQg0V7h8YChCWzPQWtITI19sBAy4C1rqoHEqlugIk=",
+        "lastModified": 1797491544,
+        "narHash": "sha256-QP12yxPHYexy47+3CpQSs+HRuBQiqkFqMbw8vVJO2Bw=",
         "owner": "jacopone",
         "repo": "antigravity-nix",
-        "rev": "b7556e2c2bd4cd1fff7167dd147e85487d59e93b",
+        "rev": "3da45c6a2dbbab5732aa6fea2084fbffc843f4bf",
         "type": "github"
       },
       "original": {
