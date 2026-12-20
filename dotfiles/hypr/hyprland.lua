@@ -111,9 +111,9 @@ end
 hl.config({
     input = {
         kb_layout    = "latam,us",
-        -- grp:alt_shift_toggle  -> Alt+Shift switches layout
+        -- grp:alt_space_toggle  -> Alt+Space switches layout
         -- custom:caps_unlock_on_press -> Caps Lock turns off on press (fixes "HEllo"); see ~/nixos-cfg/dotfiles/xkb
-        kb_options   = "grp:alt_shift_toggle,custom:caps_unlock_on_press",
+        kb_options   = "grp:alt_space_toggle,custom:caps_unlock_on_press",
         follow_mouse = 1,
         numlock_by_default = true,
         sensitivity  = 0,
