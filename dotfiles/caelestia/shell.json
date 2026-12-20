@@ -44,5 +44,26 @@
     },
     "lock": {
         "useWallpaper": true
+    },
+    "general": {
+        "idle": {
+            "timeouts": [
+                {
+                    "timeout": 2700,
+                    "idleAction": "lock"
+                },
+                {
+                    "timeout": 2820,
+                    "idleAction": "dpms off",
+                    "returnAction": "dpms on"
+                },
+                {
+                    "timeout": 3120,
+                    "idleAction": [
+                        "suspendThenHibernate"
+                    ]
+                }
+            ]
+        }
     }
 }
