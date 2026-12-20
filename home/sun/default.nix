@@ -29,6 +29,11 @@ in
     nodejs_latest
     go
     gcc
+    rustc
+    cargo
+    clippy
+    rustfmt
+    rust-analyzer
     zed-editor
     opencode
     # dsh; the npm build crashes on nixpkgs' node, this one is patched.
@@ -48,6 +53,7 @@ in
       };
     }))
     jq
+    poppler-utils # pdftotext, pdftoppm, ...
     netcat-openbsd # ~/.ssh/config.d/wild-vps's ProxyCommand
     pnpm
     sqlite
@@ -64,6 +70,7 @@ in
     spotify
     mpv
     ffmpeg
+    imagemagick # magick, convert, identify, ...
     yt-dlp
     _7zz
     (callPackage ../../pkgs/eigenwallet.nix { }) # BTC -> XMR atomic swaps

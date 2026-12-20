@@ -58,6 +58,7 @@
     wget
     curl
     unzip
+    file
   ];
 
   # Lets generic (non-Nix) Linux binaries run. Needed by Claude Desktop, which
