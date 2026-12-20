@@ -20,10 +20,13 @@ let
   dashboardInside = "127.0.0.1:7800";
 
   # Root, through sudo. Hides nscd, whose lookups would go out by the system's own
-  # network, then becomes the caller again.
+  # network; mounts cgroup2 again over the fresh /sys ip netns exec gives, so wild
+  # can contain its agents' commands in its delegated cgroup; then becomes the
+  # caller again.
   enter = pkgs.writeShellScript "in-vpn-enter" ''
     exec ${pkgs.iproute2}/bin/ip netns exec ${namespace} ${pkgs.bash}/bin/bash -c '
       ${pkgs.util-linux}/bin/mount -t tmpfs none /run/nscd
+      ${pkgs.util-linux}/bin/mount -t cgroup2 none /sys/fs/cgroup
       exec ${pkgs.util-linux}/bin/setpriv --reuid="$SUDO_UID" --regid="$SUDO_GID" --init-groups --inh-caps=-all ${resume} "$@"
     ' bash "$@"
   '';
@@ -50,6 +53,10 @@ let
 in
 {
   environment.systemPackages = [ in-vpn ];
+
+  # wild loads no module itself: vsock lets it close vsock to a tester's command, tun gives a tester's network its
+  # device, and vsock_loopback is what wild's own test of the vsock seal connects through.
+  boot.kernelModules = [ "vsock" "vsock_loopback" "tun" ];
 
   security.sudo.extraRules = [
     {
