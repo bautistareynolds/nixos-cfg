@@ -9,6 +9,18 @@
 
   networking.hostName = "nixos-desktop";
 
+  # 120 GB SATA SSD (sda1, ext4), mounted at boot so no password prompts.
+  # nofail: boot continues if the disk is unplugged.
+  fileSystems."/mnt/data" = {
+    device = "/dev/disk/by-uuid/4cd35ca3-7bda-492d-b233-d572cfc5d837";
+    fsType = "ext4";
+    options = [ "nofail" "x-gvfs-show" ];
+  };
+
+  # TPM 2.0 (the AMD fTPM): /dev/tpmrm0 for users in the tss group, for running TPM tools and
+  # the pururin WelcomeGate tests without root.
+  security.tpm2.enable = true;
+
   # AMD GPU: load amdgpu early so the console/greeter come up at native resolution.
   hardware.amdgpu.initrd.enable = true;
 

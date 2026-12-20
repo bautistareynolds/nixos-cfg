@@ -33,7 +33,8 @@
   users.users.sun = {
     isNormalUser = true;
     description = "sun";
-    extraGroups = [ "wheel" "networkmanager" "video" "audio" "input" ];
+    # tss: the TPM device (security.tpm2 in the host config).
+    extraGroups = [ "wheel" "networkmanager" "video" "audio" "input" "tss" ];
   };
 
   # Passwordless `sudo nixos-rebuild` (the `nrs` alias) so agents and scripts
