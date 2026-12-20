@@ -15,6 +15,7 @@ in
     "hypr".source = link "hypr";
     "xkb".source = link "xkb"; # custom keyboard options (caps lock fix)
     "ghostty".source = link "ghostty";
+    "mpv/mpv.conf".source = link "mpv/mpv.conf"; # no colorspace hint: avoids the monitor mode switch in fullscreen
     "nautilus/scripts-accels".source = link "nautilus/scripts-accels";
     # shell.json / cli.json. Caelestia's settings app (Nexus) writes here too,
     # so GUI changes show up as git diffs.
