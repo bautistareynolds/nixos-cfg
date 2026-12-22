@@ -110,7 +110,22 @@ in
     ghostty # terminal
     # shell: bar, launcher, notifications, lock screen, idle, wallpaper, and the
     # wifi/bluetooth/audio panels. Config: dotfiles/caelestia.
-    inputs.caelestia.packages.${pkgs.system}.with-cli
+    # Patched: its password dialog pins the saved profile to one access point
+    # (BSSID). On a network with several, or a phone hotspot with a random MAC,
+    # the next connect doesn't match and NetworkManager adds a "<name> 1" copy.
+    # Also: Qt times all animations by the refresh rate of whichever monitor it
+    # lists first, so the 60 Hz one could hold the 144 Hz one at ~60 fps. The
+    # simple driver follows each monitor's own rate.
+    (inputs.caelestia.packages.${pkgs.system}.with-cli.overrideAttrs (old: {
+      postPatch = (old.postPatch or "") + ''
+        substituteInPlace services/Nmcli.qml \
+          --replace-fail "root.connectionParamBssid, bssidUpper, " ""
+        substituteInPlace shell.qml \
+          --replace-fail "//@ pragma DefaultEnv QSG_RENDER_LOOP=threaded" \
+            "//@ pragma DefaultEnv QSG_RENDER_LOOP=threaded
+        //@ pragma DefaultEnv QSG_USE_SIMPLE_ANIMATION_DRIVER=1"
+      '';
+    }))
     inputs.caelestia.inputs.caelestia-cli.packages.${pkgs.system}.default # `caelestia` command
     fuzzel # picker used by `caelestia clipboard` (Caelestia themes it)
     cliphist # clipboard history
