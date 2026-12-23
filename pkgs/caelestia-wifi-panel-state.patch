@@ -1,0 +1,24 @@
+--- a/modules/bar/popouts/Network.qml
++++ b/modules/bar/popouts/Network.qml
+@@ -65,7 +65,7 @@
+             id: networkItem
+ 
+             required property Nmcli.AccessPoint modelData
+-            readonly property bool isConnecting: root.connectingToSsid === modelData.ssid
++            readonly property bool isConnecting: !modelData.active && (root.connectingToSsid === modelData.ssid || Nmcli.connectingSsid() === modelData.ssid)
+             readonly property bool loading: networkItem.isConnecting
+ 
+             visible: root.view === "wireless"
+@@ -356,6 +356,12 @@
+             }
+         }
+ 
++        // The attempt ended (connected or gave up): stop the spinner either way
++        function onConnectingChanged(): void {
++            if (!Nmcli.connecting)
++                root.connectingToSsid = "";
++        }
++
+         function onScanningChanged(): void {
+             if (!Nmcli.scanning)
+                 scanIcon.rotation = 0;

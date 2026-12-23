@@ -116,7 +116,11 @@ in
     # Also: Qt times all animations by the refresh rate of whichever monitor it
     # lists first, so the 60 Hz one could hold the 144 Hz one at ~60 fps. The
     # simple driver follows each monitor's own rate.
+    # The patch file: the bar's Wi-Fi panel forgot it was connecting when closed
+    # and reopened, and kept spinning after a failed attempt. It now follows
+    # NetworkManager's own state, like the settings app does.
     (inputs.caelestia.packages.${pkgs.system}.with-cli.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [ ../../pkgs/caelestia-wifi-panel-state.patch ];
       postPatch = (old.postPatch or "") + ''
         substituteInPlace services/Nmcli.qml \
           --replace-fail "root.connectionParamBssid, bssidUpper, " ""
