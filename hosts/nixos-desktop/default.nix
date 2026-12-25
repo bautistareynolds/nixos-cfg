@@ -41,6 +41,14 @@
   # kernel parameters, which would go stale every time the swap file is recreated.
   boot.initrd.systemd.enable = true;
 
+  # SSH server, for tunnelling to the dsh and wild web UIs from the phone. Keys only (the
+  # Wi-Fi is shared). Opens port 22 in the firewall.
+  services.openssh = {
+    enable = true;
+    settings.PasswordAuthentication = false;
+    settings.KbdInteractiveAuthentication = false;
+  };
+
   # Set once at install time; don't change it on upgrades. See `man configuration.nix`.
   system.stateVersion = "26.05";
 }
