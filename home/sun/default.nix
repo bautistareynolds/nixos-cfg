@@ -54,6 +54,7 @@ in
       };
     }))
     jq
+    ripgrep # rg
     poppler-utils # pdftotext, pdftoppm, ...
     netcat-openbsd # ~/.ssh/config.d/wild-vps's ProxyCommand
     pnpm
