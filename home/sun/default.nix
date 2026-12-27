@@ -84,10 +84,10 @@ in
     # Override: the flake's auto-update has been failing since 2026-10 because
     # newer releases need libpipewire. Drop this once upstream catches up.
     (inputs.claude-desktop.packages.${pkgs.system}.default.overrideAttrs (old: {
-      version = "19.56994.1";
+      version = "20.3155.1";
       src = pkgs.fetchurl {
-        url = "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_19.56994.1_amd64.deb";
-        hash = "sha256-biHfmGlmntU1hb8sbRbouNjwel6ybSWfK9OySQ/oh7A=";
+        url = "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_20.3155.1_amd64.deb";
+        hash = "sha256-tBgsN6OKmKSLSODVePSlr5fsaZT53FkKNIfuDsQnaoI=";
       };
       buildInputs = old.buildInputs ++ [ pkgs.pipewire ];
       # 6.x sends notifications with appIcon = file:///.../icon.png, which
