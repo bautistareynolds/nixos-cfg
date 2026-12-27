@@ -75,6 +75,7 @@ in
     yt-dlp
     _7zz
     (callPackage ../../pkgs/eigenwallet.nix { }) # BTC -> XMR atomic swaps
+    (callPackage ../../pkgs/opencode-desktop.nix { })
 
     # Claude: CLI from unstable (stable lags many versions behind, and the
     # older build doesn't offer the current models). Desktop app from its
